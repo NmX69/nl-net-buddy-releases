@@ -19,6 +19,7 @@
   h1 { font-size:32px; line-height:1.2; margin:0 0 6px; }
   .sub { color:var(--gold); font-weight:700; margin:0 0 18px; }
   .lead { font-size:20px; border-left:4px solid var(--gold); padding:4px 0 4px 14px; }
+  h3 { font-size:20px; margin:22px 0 6px; color:var(--gold); }
   h2 { font-size:24px; margin:34px 0 10px; padding-bottom:4px; border-bottom:2px solid var(--edge); }
   a { color:var(--edge); font-weight:700; }
   code { font-family:Consolas, "Courier New", monospace; font-size:16px; background:var(--panel);
@@ -36,12 +37,13 @@
 <body>
 <main>
 <h1>nbQSL by Email: API Spec for KL1Y Digital QSL</h1>
-<p class="sub">Proposal · 2026-12-02 · Net Buddy and KL1Y Digital QSL</p>
+<p class="sub">Proposal · updated 2026-12-02 · Net Buddy and KL1Y Digital QSL</p>
 
 <p class="lead">Net Buddy sends KL1Y Digital QSL a callsign and an nbQSL card link. KL1Y checks the
-card is real, checks the Digital QSL Preference Registry, looks the email up on QRZ, sends the email
-with a KL1Y partner section, and answers with what happened. Net Buddy never sees an email address.
-Nothing is built on either side yet.</p>
+card is real, checks the Digital QSL Preference Registry, looks the email up on QRZ, and sends an email
+in two halves: <strong>Net Buddy's half</strong>, from a template Net Buddy publishes and updates on its
+own site, and <strong>KL1Y's half</strong>, which KL1Y designs and updates on its own. Net Buddy never
+sees an email address. Nothing is built on either side yet.</p>
 
 <h2>How it works</h2>
 <p>Today an nbQSL card reaches a station straight into their Net Buddy, or as a link in a private AIM
@@ -53,7 +55,9 @@ This closes that gap.</p>
   <li>Net Buddy sends KL1Y the request below: callsigns, the contact, the card link.</li>
   <li>KL1Y finds that card in the box, which proves it is real.</li>
   <li>KL1Y checks the Digital QSL Preference Registry. Opted out means no email.</li>
-  <li>KL1Y looks the recipient's email up on QRZ and sends the email.</li>
+  <li>KL1Y looks the recipient's email up on QRZ.</li>
+  <li>KL1Y fills in Net Buddy's template from the verified card, adds its own section below, and sends
+      the email.</li>
   <li>KL1Y answers Net Buddy with a status, which Net Buddy shows on the card's line.</li>
   <li>The recipient opens the link, straight to the card (no postal code: it reached their own
       address), and sends their card back with one click.</li>
@@ -62,18 +66,14 @@ This closes that gap.</p>
 them. A Net Buddy user needs no QRZ subscription, and Net Buddy never holds anyone's email address.</p>
 
 <h2>The request</h2>
-<p><code>POST https://&lt;KL1Y host&gt;/v1/nbqsl/email</code>, <code>Content-Type: application/json</code>, UTF-8.</p>
+<p><code>POST https://&lt;KL1Y host&gt;/v1/nbqsl/email</code>, <code>Content-Type: application/json</code>, UTF-8.
+The request only <em>names</em> the card; every value in the email is read from the card itself
+(see "Stopping abuse").</p>
 <pre><code>{
   "v": 1,
   "card_id": "a8c313df38",
   "from": "K6PRV",
   "to": "W1RCV",
-  "utc": "2026-12-02T04:39Z",
-  "band": "160m",
-  "mode": "SSB",
-  "rst": "57",
-  "net": "3905 160m SSB Late Net",
-  "from_name": "Pat",
   "link": "https://nmx69.github.io/nl-net-buddy-releases/qsl.html#2_a8c313df38_K6PRV_W1RCV_2612020439_160m_SSB",
   "client": "NetBuddy/3.6.45"
 }</code></pre>
@@ -81,18 +81,11 @@ them. A Net Buddy user needs no QRZ subscription, and Net Buddy never holds anyo
   <tr><th>Field</th><th>Rule</th></tr>
   <tr><td><code>v</code></td><td>API version: <code>1</code></td></tr>
   <tr><td><code>card_id</code></td><td>10 lowercase hex characters, the card's own id. The idempotency key.</td></tr>
-  <tr><td><code>from</code></td><td>Sender's callsign, upper case</td></tr>
-  <tr><td><code>to</code></td><td>Recipient's callsign, upper case. The only thing KL1Y looks up.</td></tr>
-  <tr><td><code>utc</code></td><td>The contact's time, <code>YYYY-MM-DDTHH:MMZ</code></td></tr>
-  <tr><td><code>band</code>, <code>mode</code></td><td>As on the card, e.g. <code>160m</code>, <code>SSB</code>; max 8 characters each</td></tr>
-  <tr><td><code>rst</code></td><td>The report the sender gave; 0-3 characters</td></tr>
-  <tr><td><code>net</code></td><td>The net's name, max 40 characters; may be empty</td></tr>
-  <tr><td><code>from_name</code></td><td>Sender's first name, max 30 characters; may be empty</td></tr>
-  <tr><td><code>link</code></td><td>Always starts with <code>https://nmx69.github.io/nl-net-buddy-releases/qsl.html#</code>. Refuse anything else.</td></tr>
+  <tr><td><code>from</code></td><td>Sender's callsign</td></tr>
+  <tr><td><code>to</code></td><td>Recipient's callsign. The only thing KL1Y looks up on QRZ.</td></tr>
+  <tr><td><code>link</code></td><td>The card's link. Checked against the card (below), then used as the email's button.</td></tr>
   <tr><td><code>client</code></td><td><code>NetBuddy/&lt;version&gt;</code>, for KL1Y's logs</td></tr>
 </table>
-<p class="note">Every value is plain text: put each into the email as text, never as HTML. Anyone can
-send this request, so a value is untrusted until the card check below has matched it to a real card.</p>
 
 <h2>The response</h2>
 <p>Always JSON, and the email address is never in it: <code>{"status": "sent", "card_id": "a8c313df38"}</code></p>
@@ -125,7 +118,14 @@ that the card is real, not a secret key: a key shipped inside a downloadable app
   <li>Net Buddy posts the card before calling the API. ntfy keeps it about 12 hours, so the request
       always comes well inside that.</li>
 </ul>
-<p>An email can then only be about a card someone really posted, and can only link to the nbQSL card page.</p>
+<p><strong>Check the link is that card's.</strong> It must start with
+<code>https://nmx69.github.io/nl-net-buddy-releases/qsl.html#</code>, and the part after the
+<code>#</code>, split on <code>_</code> with each piece URL-decoded, must be exactly
+<code>2</code>, the card's <code>id</code>, <code>from</code>, <code>to</code>, <code>utc</code>,
+<code>band</code>, <code>mode</code> (calls compared upper-cased). Otherwise answer
+<code>invalid</code>.</p>
+<p>An email can then only be about a card someone really posted, can only say what that card says, and
+can only link to that card on the nbQSL card page.</p>
 <p><strong>One email per card.</strong> <code>card_id</code> is the idempotency key: a repeat sends
 nothing and returns <code>duplicate</code>.</p>
 <p><strong>Limits</strong> (KL1Y decides; these are suggestions):</p>
@@ -136,22 +136,51 @@ nothing and returns <code>duplicate</code>.</p>
   <tr><td>Per sender and recipient</td><td>1 a day</td><td>One card already carries up to 5 earlier contacts</td></tr>
 </table>
 
-<h2>The email</h2>
-<p>KL1Y's template and sending address. An emailed card opens <strong>straight to the card</strong>:
-no postal code or RST is asked, because it went to the recipient's own address. (Cards sent as AIM
-links still ask.)</p>
-<ol>
-  <li><strong>Subject:</strong> <code>&lt;from&gt; sent you an nbQSL card for your &lt;band&gt; contact</code></li>
-  <li>Who worked them and on which net; the contact's date, time, band, mode and RST.</li>
-  <li><strong>The button:</strong> "Open your nbQSL card", to <code>link</code>.</li>
-  <li>"Send yours back with one click, within 72 hours. No account and no app needed." (The card page
-      refuses replies after 72 hours.)</li>
-  <li><strong>The KL1Y partner section:</strong> KL1Y's own message, logo and link.</li>
-  <li><strong>Footer:</strong> "This card was sent with Net Buddy Client" linking to
-      <a href="https://nmx69.github.io/nl-net-buddy-releases/">the Net Buddy site</a>, and the
-      Preference Registry opt-out link.</li>
-  <li>A plain-text part as well as HTML.</li>
-</ol>
+<h2>The email: two halves, each updated by its owner</h2>
+<p>Top to bottom: <strong>Net Buddy's half</strong> (the card), then <strong>KL1Y's half</strong>
+(KL1Y's own section and the footer). Neither side needs the other to change anything to update its half.
+An emailed card opens <strong>straight to the card</strong>: no postal code or RST is asked, because it
+went to the recipient's own address. (Cards sent as AIM links still ask.)</p>
+
+<h3>Net Buddy's half: a template on the Net Buddy site</h3>
+<p><a href="https://nmx69.github.io/nl-net-buddy-releases/nbqsl_email.json">https://nmx69.github.io/nl-net-buddy-releases/nbqsl_email.json</a></p>
+<ul>
+  <li><code>subject</code>: the email's subject line.</li>
+  <li><code>html</code>: a list of lines; join them with newlines. A self-contained 600-pixel table, built
+      for email clients (tables and inline styles only).</li>
+  <li><code>text</code>: a list of lines for the plain-text part.</li>
+  <li><code>themes</code>: one per net card. Use <code>themes[card.design]</code>, or
+      <code>themes["default"]</code> when the card has no design or one not listed.</li>
+  <li><code>v</code>: the template's version. If it is not <code>1</code>, keep using the last copy that
+      was. Fetch it at most hourly and cache it; if the site cannot be reached, use the cached copy.</li>
+</ul>
+<p><strong>Filling it.</strong> Replace every <code>{{theme.NAME}}</code> with that theme's value as it
+stands (it comes from the Net Buddy site). Replace every <code>{{card.NAME}}</code> with the value below,
+taken from the card found in the box, <strong>HTML-escaped</strong> in the HTML part and as-is in the text
+part:</p>
+<table>
+  <tr><th>Placeholder</th><th>From the card</th></tr>
+  <tr><td><code>{{card.from}}</code></td><td><code>from</code></td></tr>
+  <tr><td><code>{{card.to}}</code></td><td><code>to</code></td></tr>
+  <tr><td><code>{{card.from_name}}</code></td><td><code>name</code> (may be empty)</td></tr>
+  <tr><td><code>{{card.net}}</code></td><td><code>net</code> (may be empty)</td></tr>
+  <tr><td><code>{{card.date}}</code></td><td><code>utc</code> <code>YYMMDDHHMM</code> as <code>20YY-MM-DD</code></td></tr>
+  <tr><td><code>{{card.time}}</code></td><td><code>utc</code> as <code>HH:MM</code></td></tr>
+  <tr><td><code>{{card.band}}</code></td><td><code>band</code></td></tr>
+  <tr><td><code>{{card.mode}}</code></td><td><code>mode</code></td></tr>
+  <tr><td><code>{{card.rst}}</code></td><td><code>rst</code> (may be empty)</td></tr>
+  <tr><td><code>{{card.link}}</code></td><td>the request's <code>link</code>, once it has passed the check above</td></tr>
+</table>
+
+<h3>KL1Y's half: KL1Y's own</h3>
+<p>Below Net Buddy's half, in KL1Y's own design, changed whenever KL1Y likes. It should end with a footer
+carrying:</p>
+<ul>
+  <li>"This card was sent with Net Buddy Client", linking to
+      <a href="https://nmx69.github.io/nl-net-buddy-releases/">the Net Buddy site</a>.</li>
+  <li>The Digital QSL Preference Registry opt-out link.</li>
+</ul>
+<p>Sent from KL1Y's address, with an HTML part and a plain-text part.</p>
 
 <h2>Questions for KL1Y</h2>
 <ol>
@@ -161,7 +190,7 @@ links still ask.)</p>
       out" without trying?</li>
   <li>Do you want a key on top of the card check anyway, for your logs or to be able to switch Net
       Buddy off?</li>
-  <li>The partner section's wording, logo and link.</li>
+  <li>Anything in Net Buddy's template that your sending setup cannot carry.</li>
 </ol>
 </main>
 </body>
