@@ -337,7 +337,7 @@
     <div><button type="submit" class="btn go" id="gatego">Open</button></div>
     <p class="msg" id="gatemsg" role="status"></p>
     <!-- THE PITCH (operator, 2026-12-01): the whole line is the link, to the Net Buddy site. -->
-    <a class="gatead" id="gatead" href="https://nmx69.github.io/nl-net-buddy-releases/">Create your own nbQSLs with Net&nbsp;Buddy&nbsp;Client!</a>
+    <a class="gatead" id="gatead" href="https://nmx69.github.io/nl-net-buddy-releases/">Sent using Net&nbsp;Buddy&nbsp;Client!</a>
   </form>
 </div>
 <div id="printzone" aria-hidden="true"></div>
@@ -454,6 +454,7 @@
         var p = { id: clip(x.id, 10).toLowerCase(), utc: clip(x.utc, 10) };
         PRIOR_TEXT.forEach(function (f) { p[f[0]] = clip(x[f[0]], f[1]); });
         p.band = p.band.toLowerCase(); p.mode = p.mode.toUpperCase();
+        p.design = NET_CARDS[x.design] ? x.design : "";   // engine/nbqsl._prior: ITS net's card
         if (/^[a-f0-9]{10}$/.test(p.id) && /^\d{10}$/.test(p.utc) && p.id !== out.id) out.prior.push(p);
       });
     }
@@ -813,6 +814,9 @@
       var x = JSON.parse(JSON.stringify(entry));
       x.id = p.id; x.utc = p.utc; x.band = p.band; x.mode = p.mode; x.freq = ""; x.rst = ""; x.rst_r = p.rst;
       x.net = p.net;
+      // ON ITS OWN NET'S CARD (operator, 2026-12-01), not the card that carried it. A card sent before
+      // contacts carried a design: the carrying card's design only when the contact was on the same net.
+      x.design = p.design ? p.design : (p.net && card && p.net === card.net ? entry.design : DEFAULT_DESIGN);
       return x;
     });
     // TWO PLACES AT ONCE (operator, 2026-11-23): the sender's own box, for an instant pickup, and the
