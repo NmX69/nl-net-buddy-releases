@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>nbQSL by Email: API Spec for KL1Y Digital QSL</title>
+<!--
+  docs/nbqsl_email_api.html : THE API SPEC FOR nbQSL BY EMAIL, written for KL1Y Digital QSL to build
+  (2026-12-02). Published beside the guides by tools/publish_guide.py ("kl1y-api", named on its own).
+  THIS PAGE OWNS THE API. docs/NBQSL_EMAIL_API.md owns only what Net Buddy does on its side.
+  PUBLIC SITE: no operator's name or call; example calls are fictional. HIGH CONTRAST: no grey text.
+-->
+<style>
+  :root { --bg:#0b1020; --panel:#121a33; --ink:#ffffff; --edge:#7fb2ff; --gold:#ffd400; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:28px 22px 60px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 6px; }
+  .sub { color:var(--gold); font-weight:700; margin:0 0 18px; }
+  .lead { font-size:20px; border-left:4px solid var(--gold); padding:4px 0 4px 14px; }
+  h2 { font-size:24px; margin:34px 0 10px; padding-bottom:4px; border-bottom:2px solid var(--edge); }
+  a { color:var(--edge); font-weight:700; }
+  code { font-family:Consolas, "Courier New", monospace; font-size:16px; background:var(--panel);
+         padding:1px 5px; border-radius:4px; color:#ffffff; }
+  pre { background:var(--panel); border:1px solid var(--edge); border-radius:8px; padding:14px;
+        overflow-x:auto; font-size:15px; line-height:1.45; }
+  pre code { background:none; padding:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:16px; }
+  th { background:#1e3a7a; text-align:left; padding:8px; }
+  td { padding:8px; border-bottom:1px solid #3a4f80; vertical-align:top; }
+  li { margin:4px 0; }
+  .note { background:var(--panel); border:2px solid var(--gold); border-radius:8px; padding:10px 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>nbQSL by Email: API Spec for KL1Y Digital QSL</h1>
+<p class="sub">Proposal · 2026-12-02 · Net Buddy and KL1Y Digital QSL</p>
+
+<p class="lead">Net Buddy sends KL1Y Digital QSL a callsign and an nbQSL card link. KL1Y checks the
+card is real, checks the Digital QSL Preference Registry, looks the email up on QRZ, sends the email
+with a KL1Y partner section, and answers with what happened. Net Buddy never sees an email address.
+Nothing is built on either side yet.</p>
+
+<h2>How it works</h2>
+<p>Today an nbQSL card reaches a station straight into their Net Buddy, or as a link in a private AIM
+message while they are still on the net's monitor. A station that has left monitor cannot be reached.
+This closes that gap.</p>
+<ol>
+  <li>A Net Buddy user clicks "nbQSL by email" for a contact.</li>
+  <li>Net Buddy posts the card to the recipient's nbQSL box on ntfy, exactly as it does today.</li>
+  <li>Net Buddy sends KL1Y the request below: callsigns, the contact, the card link.</li>
+  <li>KL1Y finds that card in the box, which proves it is real.</li>
+  <li>KL1Y checks the Digital QSL Preference Registry. Opted out means no email.</li>
+  <li>KL1Y looks the recipient's email up on QRZ and sends the email.</li>
+  <li>KL1Y answers Net Buddy with a status, which Net Buddy shows on the card's line.</li>
+  <li>The recipient opens the link, straight to the card (no postal code: it reached their own
+      address), and sends their card back with one click.</li>
+</ol>
+<p>Why the split: the registry, the QRZ lookup and the address stay with the one service that owns
+them. A Net Buddy user needs no QRZ subscription, and Net Buddy never holds anyone's email address.</p>
+
+<h2>The request</h2>
+<p><code>POST https://&lt;KL1Y host&gt;/v1/nbqsl/email</code>, <code>Content-Type: application/json</code>, UTF-8.</p>
+<pre><code>{
+  "v": 1,
+  "card_id": "a8c313df38",
+  "from": "K6PRV",
+  "to": "W1RCV",
+  "utc": "2026-12-02T04:39Z",
+  "band": "160m",
+  "mode": "SSB",
+  "rst": "57",
+  "net": "3905 160m SSB Late Net",
+  "from_name": "Pat",
+  "link": "https://nmx69.github.io/nl-net-buddy-releases/qsl.html#2_a8c313df38_K6PRV_W1RCV_2612020439_160m_SSB",
+  "client": "NetBuddy/3.6.45"
+}</code></pre>
+<table>
+  <tr><th>Field</th><th>Rule</th></tr>
+  <tr><td><code>v</code></td><td>API version: <code>1</code></td></tr>
+  <tr><td><code>card_id</code></td><td>10 lowercase hex characters, the card's own id. The idempotency key.</td></tr>
+  <tr><td><code>from</code></td><td>Sender's callsign, upper case</td></tr>
+  <tr><td><code>to</code></td><td>Recipient's callsign, upper case. The only thing KL1Y looks up.</td></tr>
+  <tr><td><code>utc</code></td><td>The contact's time, <code>YYYY-MM-DDTHH:MMZ</code></td></tr>
+  <tr><td><code>band</code>, <code>mode</code></td><td>As on the card, e.g. <code>160m</code>, <code>SSB</code>; max 8 characters each</td></tr>
+  <tr><td><code>rst</code></td><td>The report the sender gave; 0-3 characters</td></tr>
+  <tr><td><code>net</code></td><td>The net's name, max 40 characters; may be empty</td></tr>
+  <tr><td><code>from_name</code></td><td>Sender's first name, max 30 characters; may be empty</td></tr>
+  <tr><td><code>link</code></td><td>Always starts with <code>https://nmx69.github.io/nl-net-buddy-releases/qsl.html#</code>. Refuse anything else.</td></tr>
+  <tr><td><code>client</code></td><td><code>NetBuddy/&lt;version&gt;</code>, for KL1Y's logs</td></tr>
+</table>
+<p class="note">Every value is plain text: put each into the email as text, never as HTML. Anyone can
+send this request, so a value is untrusted until the card check below has matched it to a real card.</p>
+
+<h2>The response</h2>
+<p>Always JSON, and the email address is never in it: <code>{"status": "sent", "card_id": "a8c313df38"}</code></p>
+<table>
+  <tr><th>HTTP</th><th>status</th><th>Meaning</th><th>Net Buddy shows</th></tr>
+  <tr><td>200</td><td><code>sent</code></td><td>The email went out</td><td>Emailed</td></tr>
+  <tr><td>200</td><td><code>duplicate</code></td><td>This <code>card_id</code> was handled before; nothing new sent. Carries the first answer as <code>first</code>.</td><td>The first answer</td></tr>
+  <tr><td>200</td><td><code>opted_out</code></td><td>The call is on the Preference Registry</td><td>Opted out of QSL email</td></tr>
+  <tr><td>200</td><td><code>no_email</code></td><td>QRZ has no email for the call</td><td>No email on QRZ</td></tr>
+  <tr><td>400</td><td><code>invalid</code></td><td>A field breaks the request rules; <code>detail</code> says which</td><td>Could not email</td></tr>
+  <tr><td>404</td><td><code>card_not_found</code></td><td>The card check found no such card</td><td>Could not email</td></tr>
+  <tr><td>429</td><td><code>rate_limited</code></td><td>Over a limit; <code>retry_after</code> in seconds</td><td>Try again later</td></tr>
+  <tr><td>5xx</td><td>any</td><td>KL1Y's own trouble</td><td>Will retry, same <code>card_id</code></td></tr>
+</table>
+
+<h2>Stopping abuse</h2>
+<p>The API must not let anyone email any callsign a link of their choosing. The protection is a check
+that the card is real, not a secret key: a key shipped inside a downloadable app can be pulled out.</p>
+<p><strong>Check the card is real.</strong> Before sending, KL1Y reads the recipient's nbQSL box on ntfy:</p>
+<pre><code>GET https://ntfy.sh/nbqsl_box_&lt;to&gt;/json?poll=1&amp;since=12h</code></pre>
+<ul>
+  <li><code>&lt;to&gt;</code> is the recipient's call lower-cased, with every character that is not
+      <code>a-z</code> or <code>0-9</code> turned into <code>_</code>: <code>W1RCV</code> becomes
+      <code>nbqsl_box_w1rcv</code>, <code>VE3/W1RCV</code> becomes <code>nbqsl_box_ve3_w1rcv</code>.</li>
+  <li>The reply is one JSON object per line. On lines with <code>"event":"message"</code>, the
+      <code>message</code> field is itself JSON: the card.</li>
+  <li>Found means a card with <code>"k":"send"</code>, <code>"id"</code> equal to <code>card_id</code>,
+      and <code>"from"</code> / <code>"to"</code> equal to the request's (compare upper-cased). Its
+      <code>utc</code> (<code>YYMMDDHHMM</code>), <code>band</code> and <code>mode</code> should match too.</li>
+  <li>Net Buddy posts the card before calling the API. ntfy keeps it about 12 hours, so the request
+      always comes well inside that.</li>
+</ul>
+<p>An email can then only be about a card someone really posted, and can only link to the nbQSL card page.</p>
+<p><strong>One email per card.</strong> <code>card_id</code> is the idempotency key: a repeat sends
+nothing and returns <code>duplicate</code>.</p>
+<p><strong>Limits</strong> (KL1Y decides; these are suggestions):</p>
+<table>
+  <tr><th>Limit</th><th>Suggested</th><th>Why</th></tr>
+  <tr><td>Per recipient, all senders</td><td>3 a day</td><td>After a net several people may card the same station</td></tr>
+  <tr><td>Per sender</td><td>50 a day</td><td>A busy net is 30-60 contacts</td></tr>
+  <tr><td>Per sender and recipient</td><td>1 a day</td><td>One card already carries up to 5 earlier contacts</td></tr>
+</table>
+
+<h2>The email</h2>
+<p>KL1Y's template and sending address. An emailed card opens <strong>straight to the card</strong>:
+no postal code or RST is asked, because it went to the recipient's own address. (Cards sent as AIM
+links still ask.)</p>
+<ol>
+  <li><strong>Subject:</strong> <code>&lt;from&gt; sent you an nbQSL card for your &lt;band&gt; contact</code></li>
+  <li>Who worked them and on which net; the contact's date, time, band, mode and RST.</li>
+  <li><strong>The button:</strong> "Open your nbQSL card", to <code>link</code>.</li>
+  <li>"Send yours back with one click, within 72 hours. No account and no app needed." (The card page
+      refuses replies after 72 hours.)</li>
+  <li><strong>The KL1Y partner section:</strong> KL1Y's own message, logo and link.</li>
+  <li><strong>Footer:</strong> "This card was sent with Net Buddy Client" linking to
+      <a href="https://nmx69.github.io/nl-net-buddy-releases/">the Net Buddy site</a>, and the
+      Preference Registry opt-out link.</li>
+  <li>A plain-text part as well as HTML.</li>
+</ol>
+
+<h2>Questions for KL1Y</h2>
+<ol>
+  <li>The host and path, and whether <code>v1</code> in the path suits you.</li>
+  <li>The limits above, and whether KL1Y QSL Manager's own daily allowances apply to these emails.</li>
+  <li>Is there a registry lookup URL Net Buddy may call before offering email, so it can say "opted
+      out" without trying?</li>
+  <li>Do you want a key on top of the card check anyway, for your logs or to be able to switch Net
+      Buddy off?</li>
+  <li>The partner section's wording, logo and link.</li>
+</ol>
+</main>
+</body>
+</html>
