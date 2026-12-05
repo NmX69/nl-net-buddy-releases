@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Buddy Privacy Policy</title>
+<style>
+  :root { --bg: #0b1020; --fg: #f2f6ff; --accent: #8fe6ff; --rule: #3a4a6b; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; color: var(--accent); margin: 2rem 0 .5rem; border-top: 2px solid var(--rule); padding-top: 1rem; }
+  h3 { font-size: 1.05rem; margin: 1.25rem 0 .25rem; }
+  a { color: var(--accent); }
+  li { margin: .35rem 0; }
+  .lead { font-size: 1.05rem; }
+  code { font-size: .95em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Net Buddy Privacy Policy</h1>
+<p>Effective 5 December 2026. Applies to NL Net Buddy for Windows, Mac and Linux, in both Companion Mode and Client Mode, and to Net Buddy Messenger, made by N6WWW. The phone app has its own policy: <a href="nbj_privacy.html">Net Buddy Junior Privacy Policy</a>.</p>
+
+<p class="lead"><strong>In short:</strong> Net Buddy has no ads, no analytics, no tracking and no crash-reporting service, and it never sells or shares your data with data brokers. It has no accounts, and we run no servers of our own. Your settings and your log stay on your computer, except what Net Buddy must send to amateur radio services to do what you ask. Every one of those is listed below.</p>
+
+<h2>What stays on your computer</h2>
+<ul>
+  <li>Your settings: callsign, name, location, club member numbers, and any logins you save for other services.</li>
+  <li>Your contact log, and your award progress.</li>
+  <li>Diagnostic logs of what Net Buddy did (connections, callsigns, versions and counts; never message contents or passwords).</li>
+</ul>
+<p>Uninstalling Net Buddy and deleting its folder removes all of it.</p>
+
+<h2>What Net Buddy sends, and to whom</h2>
+<p>Any service Net Buddy connects to also sees your internet address, as with any program.</p>
+
+<h3>NetLogger, for the nets themselves</h3>
+<ul>
+  <li><strong>NetLogger's servers</strong> (netlogger.org and its sister servers). When you open or monitor a net, your callsign, name and Net Buddy version are sent so you appear on the net. Check-ins and AIM chat you send are shown to everyone on that net. Reads are encrypted; writes travel unencrypted, as NetLogger's own service does.</li>
+</ul>
+
+<h3>Net Buddy Messenger and "who's online"</h3>
+<ul>
+  <li><strong>Public message relays</strong> (broker.emqx.io, broker.hivemq.com, test.mosquitto.org). So other Net Buddy users can see you, your callsign, name, Net Buddy version and the net you are on are announced <strong>publicly</strong>, and stay visible for up to 30 minutes. Client Mode does this whenever it is open; in Companion Mode it happens only if you turn Messenger on.</li>
+  <li><strong>Private messages and pictures are end-to-end encrypted</strong>, so the relays cannot read them.</li>
+  <li><strong>Pictures you share</strong> to a net's chat are uploaded to the ntfy.sh relay under a random name, so the link works for others.</li>
+</ul>
+
+<h3>nbQSL cards</h3>
+<ul>
+  <li>While Net Buddy is open, it listens on the ntfy.sh relay for cards addressed to your callsign.</li>
+  <li>When you send or answer a card, it goes through ntfy.sh and into a <strong>public</strong> record of confirmed contacts on GitHub. It carries what a QSL card does: both callsigns, names, city, state, county, country, grid, date, time, band, mode, report, net, any note you add, and club member numbers. Your postal code is never published; only a scrambled check of it is.</li>
+</ul>
+
+<h3>Updates and public lists</h3>
+<ul>
+  <li><strong>GitHub</strong> (github.com, api.github.com, raw.githubusercontent.com). Net Buddy checks for updates every few hours and downloads the supporter list, the list of stations banned from messaging, the propagation map, and game content. <strong>Nothing about you is sent</strong>: no install ID, no version, no system details.</li>
+</ul>
+
+<h3>Callsign lookups</h3>
+<ul>
+  <li><strong>QRZ.com</strong>, only if you save your QRZ login: your login and the callsign being looked up.</li>
+  <li><strong>callook.info</strong>, <strong>Canada's licence lookup</strong> (ic.gc.ca) and the <strong>Digital QSL Registry</strong>: the callsign being looked up.</li>
+</ul>
+
+<h3>Weather, propagation and location</h3>
+<ul>
+  <li><strong>Open-Meteo</strong> and the <strong>US National Weather Service</strong>: the latitude and longitude of the place you ask about, which can be the centre of your own grid square.</li>
+  <li><strong>The US FCC's public Area API</strong>: a latitude and longitude, to find a state and county.</li>
+  <li><strong>NOAA, HamQSL, KC2G and CelesTrak</strong>: downloads only. Nothing about you is sent.</li>
+</ul>
+
+<h3>Club rosters and awards</h3>
+<ul>
+  <li><strong>Club sites</strong> (omiss.net, wasanet.org, 3905ccn.org, usawards.us, hhhnet.net, rvradionetwork.com and others): roster and award downloads. Nothing about you is sent.</li>
+  <li><strong>Only if you set them up</strong>: your omiss.net login for net reports, your K1ALF login for award checks, and your name, callsign, member number and email when you vote in an OMISS peer ballot.</li>
+</ul>
+
+<h3>Services you connect yourself</h3>
+<ul>
+  <li><strong>QRZ Logbook</strong> and <strong>eQSL</strong>: off until you turn them on. Then your API key or login, and the contacts being synced.</li>
+  <li><strong>Contact log sync between your own devices</strong>: off until you set a Sync password. Your log then passes through the ntfy.sh relay, encrypted with a key made from your callsign and Sync password, so the relay cannot read it.</li>
+  <li><strong>POTA, WebSDR receivers, the trivia games</strong> (opentdb.com, the-trivia-api.com), <strong>contest and club calendars</strong>: only when you use them. Nothing about you is sent beyond the request.</li>
+</ul>
+
+<h3>Diagnostics, to fix problems</h3>
+<ul>
+  <li><strong>Debug Helper, Send</strong>: when you press it, your diagnostic logs are uploaded to ntfy.sh for the developer, and your contact log only if you tick that box. They stay there for about 3 hours.</li>
+  <li>Net Buddy can send debug and diagnostic data. Only the diagnostic data is allowed: never your settings, passwords or contact log, or anything not Net Buddy diagnostic. It is used to diagnose and fix reported problems.</li>
+</ul>
+
+<h3>Programs on your own computer or network</h3>
+<ul>
+  <li>Logging and radio programs you connect, such as ACLog, Ham Radio Deluxe, WSJT-X and rigctld, are reached at the address you enter. That traffic stays on your computer or home network.</li>
+</ul>
+
+<h2>The Client Mode window is your web browser</h2>
+<p>Client Mode opens in Microsoft Edge (or Google Chrome) as an app window, using its own private profile. The browser may send its own data to Microsoft or Google, as it does everywhere. A firewall or network monitor shows that traffic under Net Buddy's window, but it comes from the browser, not from Net Buddy. Net Buddy's own pages are served from your computer. Companion Mode does not use a browser.</p>
+
+<h2>Links that open your browser</h2>
+<p>Links you click, such as QRZ pages, YouTube videos, the user guide or the donation page (PayPal, Cash App), open in your normal web browser. Donations are handled entirely by PayPal or Cash App; we never see your payment details.</p>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>No advertising, analytics, tracking or crash-reporting services.</li>
+  <li>No accounts, no sign-in, no install ID.</li>
+  <li>We never sell, rent or share data with data brokers.</li>
+</ul>
+
+<h2>If you see something not on this page</h2>
+<p>If a network monitor shows Net Buddy talking to a site not listed here, please tell us: the site, the program name it showed, and when. If something is happening that we don't know about, we will fix it.</p>
+
+<h2>Children</h2>
+<p>Net Buddy is made for licensed amateur radio operators and is not directed at children under 13.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be posted here with a new date. Questions: <a href="mailto:n6www@yahoo.com">n6www@yahoo.com</a>.</p>
+</main>
+</body>
+</html>
