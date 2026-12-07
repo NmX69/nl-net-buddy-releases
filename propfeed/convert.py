@@ -19,7 +19,10 @@ SCHEDULE (the workflow, propfeed.yml; PEAK_UTC_HOURS here must agree -- tests/te
   :40 runs. Off-peak: every 2 hours.
 STEPS: 30 minutes apart, from the newest map at or before now out to HORIZON (60 min peak, 150 min
 off-peak), so a file is never stale before the next run lands; NB interpolates between steps.
-REGION: North America and the Pacific out to Hawaii (lat 0..75, lon -180..-40).
+REGION: THE WHOLE WORLD, at KC2G's own 1 degree (operator, 2026-11-09: DX check-ins on the map).
+It was North America and the Pacific (lat 0..75, lon -180..-40, 26 KB); a hop to Europe or Japan
+reads the sky over the ocean and past it, and HF has no distance at which that stops mattering. Both
+-180 and 180 are columns (KC2G's grid is 361 wide), so a hop across the date line interpolates.
 
 ENCODING (version 1; engine/prop_feed.decode is the reader, and the test round-trips the two):
 each field is one byte per grid point, row-major from (lat0, lon0), base64:
@@ -35,12 +38,13 @@ import gzip
 import io
 import json
 import time
+import urllib.error
 import urllib.request
 
 API = "https://prop.kc2g.com/api"
 UA = "NetBuddy-propfeed (github.com/NmX69/nl-net-buddy-releases)"
 VERSION = 1
-LAT0, LAT1, LON0, LON1 = 0, 75, -180, -40
+LAT0, LAT1, LON0, LON1 = -90, 90, -180, 180
 STEP_S = 30 * 60
 PEAK_UTC_HOURS = frozenset(list(range(15, 24)) + list(range(0, 6)))
 HORIZON_PEAK_S, HORIZON_OFFPEAK_S = 60 * 60, 150 * 60
@@ -86,7 +90,7 @@ def encode(grid, name):
 
 
 def crop(field):
-    """The region out of a (181, 361) world grid indexed [lat + 90][lon + 180]."""
+    """The region out of a (181, 361) world grid indexed [lat + 90][lon + 180] -- now all of it."""
     return [[float(field[lat + 90][lon + 180]) for lon in range(LON0, LON1 + 1)] for lat in range(LAT0, LAT1 + 1)]
 
 
@@ -98,10 +102,32 @@ def build(steps, now):
                       for rid, ts, f in steps]}
 
 
-def _get(url):
+#: SECONDS TO WAIT BEFORE EACH RETRY (operator, 2026-12-07: 3 tries, 30 s then 90 s). A single
+#: "500 Internal Server Error" from KC2G at 17:43Z failed a run, and emailed the operator, between
+#: two good ones. At most ~2 minutes added to a job that runs every 30.
+RETRY_WAITS = (30, 90)
+
+
+def _transient(err):
+    """A server error or a dropped connection: worth asking again. A 4xx is an answer, not a hiccup --
+    KC2G's 404 for an EMPTY window (its 2026-12-07 outage, no map for hours) must still fail the run
+    at once, because two minutes cannot fix an outage that lasts hours."""
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code >= 500
+    return isinstance(err, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def _get(url, sleep=time.sleep, opener=urllib.request.urlopen):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    for wait in RETRY_WAITS + (None,):
+        try:
+            with opener(req, timeout=60) as r:
+                return r.read()
+        except Exception as err:                     # noqa: BLE001 -- _transient decides
+            if wait is None or not _transient(err):
+                raise
+            print("KC2G: %s -- trying again in %d s" % (err, wait))
+            sleep(wait)
 
 
 def main(argv=None):
