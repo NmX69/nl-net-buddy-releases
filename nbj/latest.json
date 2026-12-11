@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "version": "3.6.48",
-  "code": 59,
-  "min_code": 59,
-  "apk": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/nbj-latest/NB_Junior_3.6.48.apk",
-  "sha256": "64a22dbe537d93fd48339850ad11cc2fbbdd2caa080e805ab3b07dac69c19286",
-  "size": 23922463,
-  "published": "2026-12-05"
+  "version": "3.6.51",
+  "code": 60,
+  "min_code": 60,
+  "apk": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/nbj-latest/NB_Junior_3.6.51.apk",
+  "sha256": "0740b58d6dffde68361a76b0e585e523132c032320bea41e92c7f711c610fddc",
+  "size": 23938847,
+  "published": "2026-12-11"
 }
