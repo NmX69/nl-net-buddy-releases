@@ -308,6 +308,12 @@
         <li><strong>AWARDS</strong> marks a net Net Buddy tracks awards for.
             <strong>JOINED</strong> marks one you are already on.</li>
         <li>The list refreshes itself every 20 seconds, and says when the next refresh lands.</li>
+        <li><strong>Star a net</strong> you go to often: click the star at the top right of its row. Starred nets
+            come first in the list, in alphabetical order. Click the star again to unstar. Clicking the star never
+            switches nets.</li>
+        <li><strong>Show one band:</strong> above the list, the band drop-down (<strong>All bands</strong> and each band
+            that has a net on right now) narrows the list to nets on that band. The line above the list then says
+            &ldquo;(filtered)&rdquo;. It appears only when the live nets are on more than one band.</li>
       </ul>
     </div>
   </details>
@@ -470,6 +476,37 @@
   </details>
 
 
+  <details class="feat" id="turn-alerts">
+    <summary>
+      <span><span class="fname">Alerts when your turn is next</span> <span class="badge headline">Headline</span> <span class="badge new">Not in NetLogger</span></span>
+      <span><span class="lbl">In NetLogger: </span>You watch the pink line yourself.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>A beep, or a spoken &ldquo;You&rsquo;re next&rdquo; and &ldquo;Your turn&rdquo;, when the net is about to call you and when the pink line reaches you.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ul>
+        <li><strong>You&rsquo;re next</strong> sounds when the station TURN would call next is you.</li>
+        <li><strong>Your turn</strong> sounds when the pink line is on your line.</li>
+        <li>Each one sounds once, when it becomes true. If you join a net when you are already next, it stays quiet.</li>
+      </ul>
+      <p><strong>Choosing how it alerts you:</strong></p>
+      <ol>
+        <li>The first time your call appears on a check-in list, a small card in the bottom right corner asks:
+            <strong>Beep</strong>, <strong>Say it</strong> or <strong>None</strong>. It does not take the keyboard from you.
+            The <strong>&times;</strong> on the card means ask me next time.</li>
+        <li>To change it later: <strong>File &rarr; Settings&hellip; &rarr; Sounds &rarr; Turn alerts</strong>.
+            The choices are: ask me the first time I check in, Beep, Say &ldquo;You&rsquo;re next&rdquo; and &ldquo;Your turn&rdquo;, and Off.</li>
+      </ol>
+      <ul>
+        <li><strong>Beep</strong> is a short bugle-call melody. &ldquo;You&rsquo;re next&rdquo; is three rising notes.
+            &ldquo;Your turn&rdquo; is four notes ending on a long high one. On a phone, it also buzzes.</li>
+        <li><strong>Say</strong> speaks the words in the reading voice. If your radio is on VOX, use headphones.</li>
+        <li><strong>All sounds</strong> off silences it too.</li>
+        <li>HUD Mode has the same choice in its Sounds tab. It is one setting for both.</li>
+      </ul>
+    </div>
+  </details>
+
   <details class="feat" id="find">
     <summary>
       <span><span class="fname">Search the check-in list</span> <span class="badge headline">Headline</span> <span class="badge new">Not in NetLogger</span></span>
@@ -488,6 +525,25 @@
       </ul>
       <p>An orange bar over the list says when something is hidden. Click it, or press
       <kbd>Escape</kbd> in the list, to get the whole net back.</p>
+    </div>
+  </details>
+
+  <details class="feat" id="jump-list">
+    <summary>
+      <span><span class="fname">Jumping around the check-in list</span> <span class="badge everyday">Everyday</span> <span class="badge new">Not in NetLogger</span></span>
+      <span><span class="lbl">In NetLogger: </span>You scroll, or search for a call.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>Home and End go to the first and last line. <kbd>#</kbd> goes to any line by its number.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ul>
+        <li><kbd>Home</kbd> or <kbd>Ctrl+Home</kbd> goes to the first line.</li>
+        <li><kbd>End</kbd> or <kbd>Ctrl+End</kbd> goes to the last line that has a call sign. Blank lines below it are skipped.</li>
+        <li><kbd>#</kbd> in the list opens a <strong>Go to line #</strong> box. Type the line number and press <kbd>Enter</kbd> to jump there.
+            <kbd>Escape</kbd> closes the box.</li>
+        <li>From anywhere, not only the list: press <kbd>Ctrl+D</kbd>, then <kbd>J</kbd>. It opens the same box.</li>
+      </ul>
+      <p>Each jump selects the line, brings it to the middle of the list, and reads it aloud if you use speech.</p>
     </div>
   </details>
 
@@ -531,6 +587,11 @@
         <li>A station shown in bright yellow with <strong>!</strong> would complete an award.</li>
         <li>Your priority awards are the favorites you pick in the dashboard. See the
             <a href="user_guide.html#dashboard">User Guide</a>.</li>
+        <li><strong>Progress on an award you already hold</strong> that only moves it to its next round, like Working N
+            earned again this year, is ranked last in its group. A new award, a band enhancement such as WAS on 80m,
+            and your FAV awards are never moved down. Change it in <strong>File &rarr; Settings&hellip; &rarr; Client Config</strong>:
+            <strong>Tier progress</strong> &mdash; Push down, Show, or Hide. The User Guide explains
+            <a href="user_guide.html#tierprogress">tier progress</a>.</li>
       </ul>
     </div>
   </details>
@@ -546,6 +607,9 @@
       <ul>
         <li>Click the <strong>+</strong> at the start of a row, or press <kbd>&rarr;</kbd>. <kbd>&larr;</kbd> closes it.</li>
         <li>Open as many rows as you like.</li>
+        <li>An open row has a <strong>Distance</strong> line: how far and which way from you, in miles and kilometers,
+            like <strong>587 mi / 945 km · 354° N</strong>. It needs the station&rsquo;s grid, and a grid for you
+            (from your station location, or from your own check-in). With either missing, the line is not shown.</li>
         <li>Three fast taps of <kbd>&rarr;</kbd> open every row. Three fast taps of <kbd>&larr;</kbd> close them all.</li>
       </ul>
     </div>
@@ -1017,6 +1081,30 @@
     </div>
   </details>
 
+  <details class="feat" id="find-dupes">
+    <summary>
+      <span><span class="fname">Finding duplicate contacts in your log</span> <span class="badge new">New</span></span>
+      <span><span class="lbl">In NetLogger: </span>You look for them yourself.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>Lists every contact logged more than once. You pick the copy to keep, and the rest are deleted.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ol>
+        <li>Choose <strong>Tools &rarr; Your log &rarr; Find duplicate contacts&hellip;</strong>. You do not need to be on a net.</li>
+        <li>Net Buddy scans your log. A duplicate is the same station, date, band, net and mode, logged more than once within a few minutes.</li>
+        <li>Each group shows its copies one above the other, with the fields that tell them apart. The <strong>Keep</strong> button on a copy picks the one to keep. The copy with the most fields filled in is picked for you.</li>
+        <li><strong>Tick</strong> the groups you want fixed. Nothing starts ticked. <strong>Tick all</strong> ticks every group.</li>
+        <li>Once something is ticked, a delete button appears, such as <strong>Delete 3 extra copies&hellip;</strong>. Press it and confirm. The other copies are deleted from your log.</li>
+      </ol>
+      <ul>
+        <li>You choose the copy to keep, never the copies to delete, so at least one copy of every contact always stays.</li>
+        <li>Your log is backed up first. If NetLogger is running, you are warned first, because it would put the copies back the next time you log in it.</li>
+        <li><strong>Enter</strong> does not delete. You have to press the button.</li>
+        <li>HUD Mode has the same tool under the gear menu: <strong>Tools &rarr; NetLogger Tools &rarr; Find duplicate contacts</strong>.</li>
+      </ul>
+    </div>
+  </details>
+
   <details class="feat" id="export-log">
     <summary>
       <span><span class="fname">Exporting your log</span> <span class="badge everyday">Everyday</span></span>
@@ -1062,18 +1150,25 @@
     <summary>
       <span><span class="fname">Sending contacts to your logbook</span> <span class="badge everyday">Everyday</span></span>
       <span><span class="lbl">In NetLogger: </span>Upload to LoTW and eQSL from the eLogs menu.</span>
-      <span><span class="lbl">In Net Buddy Client: </span>Sends new contacts to ACLog, N3FJP, Ham Radio Deluxe, QRZ, K1ALF, and loggers that listen for WSJT-X. Not LoTW or eQSL.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>Sends new contacts to ACLog, N3FJP, Ham Radio Deluxe, QRZ, World Radio League (WRL), K1ALF, and loggers that listen for WSJT-X. Not LoTW or eQSL.</span>
     </summary>
     <div class="howto">
       <p class="howto-head">In Net Buddy Client (NBC):</p>
       <ul>
         <li>Set each one up in <strong>File &rarr; Settings&hellip;</strong>. Each has a <strong>Test</strong> button.</li>
-        <li><strong>Older contacts:</strong> for ACLog and QRZ, press <strong>Reconcile</strong> under the Test button.
+        <li><strong>Older contacts:</strong> for ACLog, QRZ and WRL, press <strong>Reconcile</strong> under the Test button.
             It reads what your logbook already has and sends only what&rsquo;s missing. For ACLog it also
             fills in blank signal reports, and you tick each change before <strong>Send to ACLog</strong>.
             Ham Radio Deluxe and
             WSJT-X loggers can&rsquo;t be read back, so they get <strong>Back-sync</strong> instead.</li>
-        <li>Step-by-step setup is in the <a href="user_guide.html#sync">User Guide</a>.</li>
+        <li><strong>World Radio League (WRL):</strong> in <strong>File &rarr; Settings&hellip; &rarr; WRL sync</strong>,
+            tick <strong>Upload new contacts to my World Radio League logbook</strong> and paste your key into
+            <strong>WRL API key</strong>. Make the key in WRL under <strong>Integrations &rarr; Developer API &rarr; Generate API key</strong>.
+            Contacts go to your default WRL logbook. The key is stored encrypted. Use <strong>Test connection</strong>,
+            then <strong>Reconcile WRL&hellip;</strong> to send the older contacts WRL does not have. This is the way to get
+            your log into WRL without exporting an ADIF file by hand.</li>
+        <li>Step-by-step setup is in the <a href="user_guide.html#sync">User Guide</a>
+            (<a href="user_guide.html#wrl">World Radio League</a>).</li>
       </ul>
     </div>
   </details>
@@ -1126,6 +1221,7 @@
         <li>Choose <strong>Tools &rarr; OMISS &rarr; Vote for&hellip;</strong> and pick the award: Top Op, NCS of the Quarter, Relay of the Quarter or OM of the Year.</li>
         <li>The table lists only the members who are eligible, with what each did in the voting period: nets, NCS, relays, logging, best streak and more.</li>
         <li><strong>OM Score</strong>, the first column, sums all of that up as one number from 0 to 100, and the table starts sorted by it. Each award weighs the columns differently. Press the <strong>&#9881;</strong> button to set your own weights for that award, or to put back the defaults.</li>
+        <li><strong>Leadership</strong> is a column of points for the club roles a member holds <em>now</em>: officers, band coordinators, committee chairs and members, and appointed positions. Hover a number to see the roles behind it. A band coordinator earns the number of nets a week that band has. It is capped, so one person holding many roles does not swamp the column. By default it counts only toward <strong>OM of the Year</strong>. Your own weights (<strong>&#9881;</strong>) can count it on any award.</li>
         <li>Pick someone and press <strong>Vote</strong>. A box shows exactly what will be sent: your pick, you (name, call, OM#) and your email. Press <strong>Send vote</strong> to send it, and OMISS&rsquo;s answer is shown.</li>
         <li>Who may vote is the club&rsquo;s rule: Top Op is NCS and VIP members only, Relay of the Quarter is NCS members only, and the other two are every member.</li>
         <li><strong>The reminder:</strong> while a vote is open that you may cast, a bright-blue <strong>Vote for Top Op</strong> button (or <strong>Vote for RoQ</strong>, <strong>NCSoQ</strong>, <strong>OMY</strong>) shows in the footer while you are on an OMISS net. Press it to open Vote For on that award. It goes away once you send that vote from Net Buddy, or when voting closes.</li>
@@ -1159,6 +1255,10 @@
       <p class="howto-head">In Net Buddy Client (NBC):</p>
       <ul>
         <li><strong>File &rarr; Settings&hellip;</strong></li>
+        <li><strong>Search settings:</strong> the box at the top is ready when Settings opens. Type a word, such as
+            <code>voice</code>, <code>eQSL</code> or <code>sound</code>, and the window shows only the settings that match.
+            It looks at each setting&rsquo;s name, its help text and its section, and says how many it found.
+            <kbd>Escape</kbd> clears the words first. Pressing it again closes Settings.</li>
         <li><strong>Test</strong> tries what you have typed, before you save it. Green is good, amber means sent but not confirmed, red means something is wrong.</li>
         <li>Your K1ALF password can only be typed in <strong>Tools &rarr; Full settings (desktop)&hellip;</strong>. Passwords are never sent to the browser.</li>
       </ul>
@@ -1230,7 +1330,7 @@
       <p class="howto-head">In Net Buddy Client (NBC):</p>
       <ul>
         <li><strong>Tools &rarr; Sound</strong> turns all sounds on or off.</li>
-        <li><strong>Settings &rarr; Sounds</strong> has a switch for each kind: action beeps, warning beeps, the AIM alert-word sound, your-callsign chime, the Waiting Room chime, Messenger alerts and game sounds. HUD Mode&rsquo;s Settings shows the same switches.</li>
+        <li><strong>Settings &rarr; Sounds</strong> has a switch for each kind: action beeps, warning beeps, the AIM alert-word sound, your-callsign chime, the Waiting Room chime, Messenger alerts and game sounds. <strong>Net timer alert</strong> is the three beeps when the <a href="#net-timer">net timer</a> reaches zero, and <strong>Turn alerts</strong> chooses what you hear when you are <a href="#turn-alerts">about to be called</a>. HUD Mode&rsquo;s Settings shows the same switches.</li>
         <li><strong>Test sound</strong> in Settings &rarr; Sounds plays a tone so you can check your speakers.</li>
         <li><strong>Test sound</strong>, in the gear menu, plays a tone and tells you whether it worked.</li>
       </ul>
@@ -1623,6 +1723,32 @@
     </div>
   </details>
 
+  <details class="feat" id="net-timer">
+    <summary>
+      <span><span class="fname">Net timer</span> <span class="badge everyday">Everyday</span> <span class="badge new">Not in NetLogger</span></span>
+      <span><span class="lbl">In NetLogger: </span>No.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>A timer for each station&rsquo;s turn. It counts down from a time you set, or counts up from the last TURN.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ol>
+        <li>Choose <strong>View &rarr; Timer</strong>. The timer appears left of the &ldquo;refresh in&rdquo; countdown. Choose it again to hide it.</li>
+        <li><strong>Click</strong> it to start or stop. <kbd>Alt+Y</kbd> does the same from the keyboard.</li>
+        <li><strong>Double-click</strong> it to reset.</li>
+        <li><strong>Right-click</strong> it for <strong>Count down</strong> or <strong>Count up</strong>, <strong>Set the time</strong> (counting down only), and <strong>Start on every TURN</strong>.</li>
+      </ol>
+      <ul>
+        <li>It starts as a countdown from <strong>2:00</strong>. Type a time like <code>2</code>, <code>2:30</code> or <code>90s</code>, up to 99:59.</li>
+        <li>At zero it turns <strong>red</strong>, beeps three times, and keeps counting overtime, like <code>+0:15</code>.</li>
+        <li>Counting up, it is never red and never beeps. <strong>Start from 0:00 on every TURN</strong> is on by default, so it shows the time since the last TURN.</li>
+        <li>Counting down, <strong>Start on every TURN</strong> is off until you tick it.</li>
+        <li>The same settings are under <strong>File &rarr; Settings&hellip; &rarr; Client Config</strong> (the <em>Show the net timer</em> switch and the timer options that follow it).
+            The three beeps have their own switch, <strong>Net timer alert</strong>, in Settings &rarr; Sounds.</li>
+        <li>HUD Mode has the same timer beside TURN, from its gear menu.</li>
+      </ul>
+    </div>
+  </details>
+
   <details class="feat" id="plp">
     <summary>
       <span><span class="fname">Pink Line Protection</span> <span class="badge headline">Headline</span> <span class="badge new">Not in NetLogger</span></span>
@@ -1668,6 +1794,30 @@
         <li><kbd>F5</kbd> checked out. <kbd>F7</kbd> unavailable. <kbd>F8</kbd> no response. Press again to clear.</li>
         <li>The same three are on the right-click menu.</li>
         <li>The footer says, for example, &ldquo;W1AW is now unavailable&rdquo;, because the color changes on the next refresh.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="feat" id="nom">
+    <summary>
+      <span><span class="fname">Marking a station that dropped off monitor (Add NoM)</span> <span class="badge deep">Deep cut</span> <span class="badge new">Not in NetLogger</span></span>
+      <span><span class="lbl">In NetLogger: </span>You type it into Remarks yourself.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>One button in the open row puts <code>&lt;NoM&gt;</code> at the front of that station&rsquo;s Remarks, and one takes it out.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ol>
+        <li>Open the station&rsquo;s row with the <strong>+</strong> or <kbd>&rarr;</kbd>.</li>
+        <li>Press <strong>Add NoM</strong>. It puts <code>&lt;NoM&gt;</code> at the front of Remarks.</li>
+        <li>To take it out, open the row and press <strong>Remove NoM</strong>.</li>
+      </ol>
+      <ul>
+        <li>Only the logger sees these buttons, because they write to the net.</li>
+        <li><strong>Add NoM</strong> shows only for a station whose dot is the <strong>amber square</strong>: it was on monitor, and has gone.
+            A station never seen on monitor does not get it.</li>
+        <li>Before it adds, Net Buddy reads the net again. If the station is back on monitor, it writes nothing.</li>
+        <li><strong>Remove NoM</strong> shows whenever the tag is in the Remarks, whatever the dot says.</li>
+        <li>There is no key for it. <kbd>M</kbd> edits the Remarks, as before.</li>
       </ul>
     </div>
   </details>
