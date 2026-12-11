@@ -172,6 +172,7 @@
       <li><a href="#hrdsync">Ham Radio Deluxe (HRD Sync)</a></li>
       <li><a href="#k1alf">Syncing to K1ALF</a></li>
       <li><a href="#qrz">Syncing to QRZ.com</a></li>
+      <li><a href="#wrl">Syncing to World Radio League</a></li>
       <li><a href="#perks">Supporter perks</a></li>
       <li><a href="#tips">Tips &amp; troubleshooting</a></li>
       <li><a href="#support">Support</a></li>
@@ -213,8 +214,9 @@
       <tr><td class="area">HUD</td><td>Zulu clock</td><td>Live UTC time on the left of the strip (since the HUD covers NetLogger&rsquo;s clock).</td></tr>
       <tr><td class="area">HUD</td><td>White lines (green)</td><td>A station shows GREEN when you have never worked them <strong>on this net</strong> &mdash; per net, not per band. The 40m net and the 40m Late net are different nets, so someone you have worked on the one is still a white line on the other.</td></tr>
       <tr><td class="area">Tools</td><td>RL &amp; Band Remarks</td><td>Writes each OMISS contact&rsquo;s Red Line number and the bands you still needed with them into Remarks, keyed on OM# so a call change adds up. Your own remark is kept.</td></tr>
-      <tr><td class="area">Tools</td><td>Find &amp; mark duplicates</td><td>Finds the same contact logged twice and marks the copies you choose, so they sort to the top of the Remarks column. Nothing is deleted. There is an undo.</td></tr>
+      <tr><td class="area">Tools</td><td>Find duplicate contacts</td><td>Finds the same contact logged more than once. You pick the copy to keep, and Net Buddy deletes the other copies from your log after making a verified backup. <strong>Gear &rarr; Tools &rarr; NetLogger Tools</strong>.</td></tr>
       <tr><td class="area">Tools</td><td>QRZ Dupe Scanner</td><td>Compares your QRZ logbook against your NetLogger log and copies a group&rsquo;s log ids for you to paste into QRZ&rsquo;s search box.</td></tr>
+      <tr><td class="area">HUD</td><td>Turn alerts</td><td>A beep, or a spoken &ldquo;You&rsquo;re next&rdquo; and &ldquo;Your turn&rdquo;, when the net is about to call you and when the pink line reaches you. See <a href="#turnalerts">Turn alerts</a>.</td></tr>
       <tr><td class="area">HUD</td><td>Click for details</td><td>Click a station to see its award value and bands still needed.</td></tr>
       <tr><td class="area">HUD</td><td>Double-click to jump</td><td>Jumps NetLogger to that station&rsquo;s line, highlights it green (F4), and parks the cursor in the RST SENT box for immediate logging.</td></tr>
       <tr><td class="area">HUD</td><td>AIM macro buttons</td><td>One-press status posts to AIM. You can:
@@ -252,7 +254,7 @@
       <tr><td class="area">HUD</td><td>Gear menu (⚙)</td><td>One dropdown for Config (Settings), this User Guide, About &amp; Share, and the Net Schedule.</td></tr>
       <tr><td class="area">HUD</td><td>Free Frequency Finder</td><td>The band&rsquo;s General phone segment with every POTA SSB spot and running NetLogger net drawn on it; click a clear spot and the rig goes there.</td></tr>
       <tr><td class="area">HUD</td><td>Net Schedule</td><td>The award clubs&rsquo; nets (OMISS, WASA, 3905, USTNET, HHH, RVRN) in LOCAL <em>and</em> UTC: <strong>Up Next</strong> and a <strong>Week</strong> view, with the scheduled NCS and your own nets marked.</td></tr>
-      <tr><td class="area">HUD</td><td>Vote for (OMISS)</td><td><strong>Tools &rarr; OMISS Tools &rarr; Vote for&hellip;</strong>: who is eligible for Top Op, NCS and Relay of the Quarter and OM of the Year, what they did, an <strong>OM Score</strong> that sums it up (the <strong>&#9881;</strong> button sets your own weights), and a <strong>Vote</strong> button that sends your ballot after you check it. While a vote you may cast is open, a blue <strong>Vote for &hellip; &mdash; click here</strong> banner shows in the info line on an OMISS net.</td></tr>
+      <tr><td class="area">HUD</td><td>Vote for (OMISS)</td><td><strong>Tools &rarr; OMISS Tools &rarr; Vote for&hellip;</strong>: who is eligible for Top Op, NCS and Relay of the Quarter and OM of the Year, what they did, an <strong>OM Score</strong> that sums it up, with a <strong>Leadership</strong> column for the club roles a member holds now (the <strong>&#9881;</strong> button sets your own weights), and a <strong>Vote</strong> button that sends your ballot after you check it. While a vote you may cast is open, a blue <strong>Vote for &hellip; &mdash; click here</strong> banner shows in the info line on an OMISS net.</td></tr>
       <tr><td class="area">HUD</td><td>Pink / Select-Net</td><td>Jump NetLogger to the active pink line, or pop its net selector, without moving the HUD off NetLogger&rsquo;s own buttons. <strong>Right-click</strong> it to <strong>Stop Monitoring</strong> (leave the net) &mdash; it can never trigger &ldquo;Close Net.&rdquo;</td></tr>
       <tr><td class="area">Nets</td><td>Multiple nets (OMISS + WASA + USTNET)</td><td>Follows whichever net you check into and shows that net&rsquo;s awards. The dashboard has a net dropdown to switch nets.</td></tr>
       <tr><td class="area">HUD</td><td>About &amp; Share</td><td>A ready-to-send &ldquo;tell a friend&rdquo; message plus donate / QRZ links.</td></tr>
@@ -268,13 +270,15 @@
       <tr><td class="area">HUD</td><td>Net Buddy Messenger</td><td>Chat directly with the other stations on your net &mdash; no server, no accounts, nothing to set up. Starts with Net Buddy as the <strong>NBM</strong> chip.</td></tr>
       <tr><td class="area">Sync</td><td>ACLog / N3FJP sync</td><td>Pushes new NetLogger contacts into your logging program.</td></tr>
       <tr><td class="area">Sync</td><td>ACLog comment handling</td><td>Choose what goes in ACLog&rsquo;s comment when a contact syncs: keep NetLogger&rsquo;s remark, a Formatted line (Red&nbsp;Line&nbsp;# + OM#), or Auto-fill from ACLog&rsquo;s prior comment.</td></tr>
-      <tr><td class="area">Sync</td><td>Reconcile (ACLog, QRZ)</td><td>Reads your ACLog or QRZ log, finds what it is missing, and sends only that &mdash; marking the rest as already there. For ACLog it also fills in blank signal reports, and you tick exactly which changes to make.</td></tr>
+      <tr><td class="area">Sync</td><td>Reconcile (ACLog, QRZ, WRL)</td><td>Reads your ACLog, QRZ or World Radio League log, finds what it is missing, and sends only that &mdash; marking the rest as already there. For ACLog it also fills in blank signal reports, and you tick exactly which changes to make.</td></tr>
       <tr><td class="area">Sync</td><td>UDP Log Sync (WSJT-X)</td><td>Sends new contacts to a logger that listens for the WSJT-X datagram — on its own or alongside ACLog. <strong>Proven with ACLog.</strong> Not for Ham Radio Deluxe or N1MM, which read a different format.</td></tr>
       <tr><td class="area">Sync</td><td>HRD Sync</td><td>Sends new contacts to <strong>Ham Radio Deluxe</strong> Logbook, the way WSJT-X does. In HRD: Tools &rarr; QSO Forwarding &rarr; UDP Receive, tick &ldquo;UDP9/ADIF &hellip; (eg. WSJT-X)&rdquo;, then enter that port here. The port and the format must both match the channel you enabled.</td></tr>
       <tr><td class="area">Sync</td><td>K1ALF sync (ALF button)</td><td>Pushes your OMISS contacts to K1ALF&rsquo;s online OMISS Awards Tracker.</td></tr>
       <tr><td class="area">Sync</td><td>QRZ Logbook Sync</td><td>Uploads new NetLogger contacts to your QRZ.com logbook (needs a paid QRZ subscription with logbook / XML access).</td></tr>
+      <tr><td class="area">Sync</td><td>WRL sync (World Radio League)</td><td>Uploads new NetLogger contacts to your default World Radio League logbook, using an API key you make in WRL. Has its own <strong>Reconcile…</strong> for older contacts. See <a href="#wrl">Syncing to World Radio League</a>.</td></tr>
       <tr><td class="area">Rig</td><td>Rig control (CAT)</td><td>Moves your rig to the net frequency through ACLog, Omni-Rig, or Hamlib (rigctld) &mdash; join a net and the radio follows.</td></tr>
       <tr><td class="area">Net control</td><td>TURN button (Ctrl+; then N)</td><td>Moves the pink line to the next available station, posts their turn on AIM and names who is up next, with that station&rsquo;s monitor status ({ON} / {OFF} / {X}). Skips UA / CO / NR / PASS. Jump out of order and resume where you left off. Works on the Last Call list too.</td></tr>
+      <tr><td class="area">Net control</td><td>Net timer</td><td>A countdown (or count-up) button beside TURN, for timing each station's turn. Off until you show it from the gear menu. See <a href="#nettimer">The net timer</a>.</td></tr>
       <tr><td class="area">Net control</td><td>Leader keys (Ctrl+;)</td><td>A one-press &ldquo;which-key&rdquo; menu. Punctuation and Space run the windows and logging (Check&nbsp;In, Last&nbsp;Call, Status, Goodbye/73, Preamble, Restore, History); the letters post your AIM status messages. Press <strong>?</strong> for the full list.</td></tr>
       <tr><td class="area">Net control</td><td>Status box</td><td>Acts on a recent AIM sender: set/unset Availability (U/A), Check&nbsp;Out, Waiting&nbsp;Room, add to the Last&nbsp;Call list, or Goodbye/73 &mdash; then focus lands back in AIM.</td></tr>
       <tr><td class="area">Net control</td><td>Honest status writes</td><td>If a status change doesn&rsquo;t reach the net you get three low beeps and a message naming what didn&rsquo;t happen, so you can do that one by hand.</td></tr>
@@ -304,8 +308,8 @@
   <p>In Client Mode there is no HUD on screen and no second Net Buddy button on the taskbar &mdash; the client is the whole of Net Buddy. Settings, the game tables, the sound cues and the hotkeys still work from the client, and closing the client window closes Net Buddy.</p>
 
   <h3>3. First-time setup</h3>
-  <p>Click the <strong>⚙</strong> gear button on the HUD and choose <strong>Config</strong> to open Settings. (The same gear menu also has this User Guide, About &amp; Share, the Net Schedule, the NCS Scripts, and the Debug Helper.) Settings has twelve tabs: <strong>Setup, HUD, Sounds, Applications, ACLog, Rig, UDP Log Sync, HRD Sync, QRZ Sync, eQSL Sync, K1ALF,</strong> and <strong>OMISS website</strong>. Every tab scrolls if it&rsquo;s tall, and Save / Close always stay visible at the bottom.</p>
-  <p><strong>Sounds tab.</strong> Every sound Net Buddy makes has a switch here. <strong>All sounds</strong> turns everything off at once, the Messenger and games included. Or keep the warnings and lose the rest: <strong>Action beeps</strong> are the short &ldquo;sent&rdquo;, &ldquo;done&rdquo; and &ldquo;didn&rsquo;t work&rdquo; tones, and <strong>Warning beeps</strong> are the ones that mean something needs doing by hand (a duplicate check-in, a write that didn&rsquo;t reach the net). There are also switches for the AIM tones, the alert-word sound, the Waiting Room chime, the net-moved beeps and the new-version ding, plus the Messenger&rsquo;s alerts and game sounds. The same switches appear in Net Buddy Client&rsquo;s Settings, and changing one in either place changes it in both. <strong>Test sound</strong> plays a tone so you can check your speakers.</p>
+  <p>Click the <strong>⚙</strong> gear button on the HUD and choose <strong>Config</strong> to open Settings. (The same gear menu also has this User Guide, About &amp; Share, the Net Schedule, the NCS Scripts, and the Debug Helper.) Settings has thirteen tabs: <strong>Setup, HUD, Sounds, Applications, ACLog, Rig, UDP Log Sync, HRD Sync, QRZ Sync, eQSL Sync, WRL Sync, K1ALF,</strong> and <strong>OMISS website</strong>. Every tab scrolls if it&rsquo;s tall, and Save / Close always stay visible at the bottom.</p>
+  <p><strong>Sounds tab.</strong> Every sound Net Buddy makes has a switch here. <strong>All sounds</strong> turns everything off at once, the Messenger and games included. Or keep the warnings and lose the rest: <strong>Action beeps</strong> are the short &ldquo;sent&rdquo;, &ldquo;done&rdquo; and &ldquo;didn&rsquo;t work&rdquo; tones, and <strong>Warning beeps</strong> are the ones that mean something needs doing by hand (a duplicate check-in, a write that didn&rsquo;t reach the net). There are also switches for the AIM tones, the alert-word sound, the Waiting Room chime, the net-moved beeps and the new-version ding, plus the Messenger&rsquo;s alerts and game sounds. <strong>Net timer alert</strong> is the three beeps when the <a href="#nettimer">net timer</a> reaches zero, and <strong>Turn alerts</strong> chooses what you hear when you are about to be called (see <a href="#turnalerts">Turn alerts</a>). The same switches appear in Net Buddy Client&rsquo;s Settings, and changing one in either place changes it in both. <strong>Test sound</strong> plays a tone so you can check your speakers.</p>
   <p><strong>Setup tab</strong> (do this first):</p>
   <ul>
     <li><strong>NetLogger log</strong> — click <strong>Find my log</strong> to locate your <code>Contacts.adi</code> automatically, or <strong>Browse…</strong> to pick it yourself.</li>
@@ -327,7 +331,7 @@
     <li><strong>Zulu clock</strong> — the red UTC time on the far left.</li>
     <li><strong>WORK row</strong> — the stations worth working, best first. Format is <code>#line  call  bands  awards</code>. <strong>Yellow</strong> means working that station <em>finishes</em> an award. <strong>Green</strong> means you have never worked them. (This row is <strong>hidden by default</strong> so the strip stays focused on your favorite awards; turn it on in Settings → HUD by unchecking <strong>Hide the WORK line</strong>.)</li>
     <li><strong>PRIORITY row</strong> — which of your favorite awards each check-in fills, with how many contacts you still need.</li>
-    <li><strong>CLOSE row</strong> — the three awards you are closest to finishing that a check-in can advance right now.</li>
+    <li><strong>CLOSE row</strong> — the three awards you are closest to finishing that a check-in can advance right now. For <strong>Red Line</strong> it names each checked-in member you have worked 50 or more times, and how far each is from their next hundred. A member heading for their <strong>first</strong> 100 is listed ahead of one heading for 200, 300 and so on, because a first 100 is a new Red Line award.</li>
   </ul>
   <p><strong>To see details:</strong> single-click any station. The panel shows which awards it advances and which bands you still need with that station.</p>
   <p><strong>To work a station:</strong> double-click it. The HUD jumps NetLogger to that station&rsquo;s row and drops your cursor in the RST Sent box so you can type the report.</p>
@@ -357,6 +361,7 @@
       </ul>
     </li>
     <li><strong>NCS Scripts</strong> — the ready-to-read net scripts, auto-filled from the live net (see <a href="#scripts">its own section</a>). There is one item per club: <strong>OMISS NCS Scripts</strong>, <strong>WASA NCS Scripts</strong> (a short list: <strong>SSB</strong>, with the WASA schedule, or <strong>CW</strong>) and <strong>RVRN NCS Scripts</strong> (<strong>HF</strong> or <strong>Multimode</strong>). The leader key <strong>Ctrl+;</strong> then <strong>P</strong> opens the script for the net you are on.</li>
+    <li><strong>Show net timer</strong> / <strong>Hide net timer</strong> — put the <a href="#nettimer">net timer</a> button beside TURN, or take it away.</li>
     <li><strong>User Guide</strong> — open this page in your browser.</li>
     <li><strong>About &amp; Share</strong> — an editable &ldquo;tell a friend&rdquo; message you can copy or post in AIM, plus clickable donate and QRZ links. If you like NL Net Buddy, this is the easy way to spread the word.</li>
     <li><strong>Debug Helper</strong> — one-click tools to zip your logs and show you the file, so it&rsquo;s easy to send them in if something ever needs troubleshooting (see <a href="#tips">Tips &amp; troubleshooting</a>).</li>
@@ -381,6 +386,39 @@
   </ul>
   <p>For example, a button set to <code>Thanks {NCS_Name}! #{My_Line} {My_CS} 73</code> might post <code>Thanks Bob! #14 N6WWW 73</code>.</p>
 
+  <h3 id="tierprogress">Progress on awards you already hold (tier progress)</h3>
+  <p>Some progress only moves an award you <strong>already hold</strong> on to its next round. Two examples: Working N earned again this year, and Red Line with a member you have already passed 100 contacts with (200, 300 and so on). Net Buddy calls this <strong>tier progress</strong>.</p>
+  <p>By default it is <strong>pushed down</strong>. It is ranked last, so it shows only when nothing better is there. The Net Buddy Client does the same in its award hints.</p>
+  <ul>
+    <li>A <strong>new award</strong> is never pushed down.</li>
+    <li>A <strong>band enhancement</strong>, such as WAS on 80m, is its own goal. It is not tier progress and is never pushed down.</li>
+    <li>An award you marked <strong>FAV</strong> is never affected.</li>
+  </ul>
+  <p>The setting is named <strong>Tier progress (awards you already hold)</strong>. Its three choices are <strong>Push down</strong> (the default), <strong>Show like any other progress</strong> and <strong>Hide</strong>. To change it on the HUD: <strong>Gear &rarr; Config &rarr; HUD</strong> tab, pick from the <strong>Tier progress</strong> list, then <strong>Save</strong>. In the Net Buddy Client it is in <strong>File &rarr; Settings&hellip; &rarr; Client Config</strong>. It is one setting: changing it in either place changes it for both.</p>
+
+  <h3 id="turnalerts">Turn alerts (&ldquo;You&rsquo;re next&rdquo; and &ldquo;Your turn&rdquo;)</h3>
+  <p>Net Buddy can tell you when the net is about to call you, so you can reach for the mic in time. There are two alerts:</p>
+  <ul>
+    <li><strong>You&rsquo;re next</strong> &mdash; the station TURN would call next is you.</li>
+    <li><strong>Your turn</strong> &mdash; the pink line is on your line.</li>
+  </ul>
+  <p>Each alert sounds once, when the state changes. It does not repeat while it stays the same. Joining a net when you are already next does not set it off.</p>
+  <p><strong>To choose how it alerts you:</strong></p>
+  <ol>
+    <li>Open <strong>Gear &rarr; Config &rarr; Sounds</strong>.</li>
+    <li>Find <strong>Turn alerts</strong> and pick one:
+      <ul>
+        <li><strong>Beep</strong> &mdash; a short bugle-call melody. &ldquo;You&rsquo;re next&rdquo; is three rising notes. &ldquo;Your turn&rdquo; is four notes ending on a long high one.</li>
+        <li><strong>Say &ldquo;You&rsquo;re next&rdquo; and &ldquo;Your turn&rdquo;</strong> &mdash; Windows speaks the words.</li>
+        <li><strong>Off</strong> &mdash; no alert.</li>
+      </ul>
+    </li>
+    <li>Click <strong>Save</strong>.</li>
+  </ol>
+  <p>It needs your callsign set on the <strong>Setup</strong> tab, so Net Buddy can find you on the list. <strong>All sounds</strong> off silences it too.</p>
+  <p class="note">If your radio is on VOX, use headphones with the spoken alert. The spoken words can key the transmitter.</p>
+  <p>The first choice, <strong>Ask me the first time I check in</strong>, is what a new install starts with. In the HUD it plays nothing until you pick Beep, Say or Off. The Net Buddy Client asks you with a small card the first time your call appears on a check-in list, and the HUD follows the answer, because both read the same setting.</p>
+
   <h2 id="netcontrol">Running a net (net-control tools &amp; leader keys)</h2>
   <p>These tools help when you are the <strong>net-control operator (NCS)</strong> or <strong>logger</strong>. Most are driven by a single <strong>leader key</strong> so you can keep your hands on the radio and your eyes off the mouse.</p>
 
@@ -402,6 +440,17 @@
   <p><strong>It runs into the Last Call list too.</strong> Once the check-ins are done, TURN keeps going and announces <strong>IT&rsquo;S YOUR LAST CALL!</strong>, showing both line numbers &mdash; the entry&rsquo;s own line and the station&rsquo;s original check-in line &mdash; so nobody has to hunt for themselves. For this to work, <strong>each Last Call line must end in the station&rsquo;s check-in number</strong>, like <code>&hellip; #31</code>. Entries written by Net Buddy already do.</p>
   <p><strong>The big callout.</strong> Each press paints the station whose turn it is <strong>large in the middle of your screen</strong> &mdash; line number, callsign, name and state &mdash; then fades away. Dismiss it with <strong>any key or a click</strong>. The main line is <strong>orange for a last call</strong> and white for a normal turn, so you can see which announcement you are about to make before you speak. Turn it off, or change how many seconds it stays, in <strong>Gear &rarr; Config &rarr; HUD</strong>.</p>
   <p class="note">Every press re-reads the net from the server before it does anything. So if you move the pink line by hand, or somebody checks in during last calls, or a station checks out mid-turn, TURN simply picks up from wherever the net actually is. You never have to put it back on track.</p>
+
+  <h3 id="nettimer">The net timer</h3>
+  <p>The net timer is a button beside <strong>TURN</strong> for timing a station&rsquo;s turn. It starts as a <strong>countdown from 2:00</strong>.</p>
+  <ol>
+    <li>Click the <strong>gear</strong> and choose <strong>Show net timer</strong>. The button appears beside TURN. (<strong>Hide net timer</strong> in the same place takes it away.)</li>
+    <li><strong>Click</strong> the button to start or stop it. <strong>Ctrl+;</strong> then <strong>M</strong> does the same from the keyboard.</li>
+    <li><strong>Double-click</strong> it to reset.</li>
+    <li><strong>Right-click</strong> it for its menu: <strong>Count down</strong> or <strong>Count up</strong>, <strong>Set the time&hellip;</strong> (counting down only; type <code>2</code>, <code>2:30</code> or <code>90s</code>, up to 99:59), and <strong>Start on every TURN</strong>.</li>
+  </ol>
+  <p>Counting down, it turns <strong>red</strong> at zero, beeps three times and keeps counting overtime, like <code>+0:15</code>. Counting up, it is never red and never beeps. Counting up, <strong>Start from 0:00 on every TURN</strong> is on by default, so it shows the time since the last TURN. Counting down, <strong>Start on every TURN</strong> is off until you tick it.</p>
+  <p>The three beeps have their own switch, <strong>Net timer alert</strong> on the Sounds tab. The Net Buddy Client has the same timer under <strong>View &rarr; Timer</strong>, and the two share one setting.</p>
 
   <h3>The leader key (Ctrl+;)</h3>
   <p>Press <strong>Ctrl+;</strong> (hold Ctrl, tap the semicolon) anywhere, then tap one key for the action you want. You&rsquo;ll hear a short beep when it&rsquo;s armed and again when the action fires. <strong>If you forget the keys, press <code>?</code></strong> and a menu pops up showing every one of them &mdash; that menu is always the final word, and it can never go out of date the way a printed list can.</p>
@@ -507,14 +556,14 @@
   <p>Everyone gets the standard OMISS script. (The wording follows the OMISS Net Control Guidelines, which call the script &ldquo;recommended&rdquo; and allow personal style.)</p>
 
   <h2 id="logtools">Tools that tidy your log</h2>
-  <p>Under the gear menu, <strong>&#129520;&nbsp;Tools</strong> holds jobs that write into your NetLogger log&rsquo;s <strong>Remarks</strong> column. They all work the same way: they show you exactly what they propose to change, you untick anything you want left alone, and only then do they write.</p>
+  <p>Under the gear menu, <strong>&#129520;&nbsp;Tools</strong> holds jobs that change your NetLogger log, mostly by writing into its <strong>Remarks</strong> column. (<strong>Find duplicate contacts</strong> is the exception: it deletes the extra copies you choose.) They all work the same way: they show you exactly what they propose to change, you untick anything you want left alone, and only then do they write.</p>
   <p><strong>Tools &rarr; Propagation map</strong> is the exception: it writes nothing. It opens a map of the net in your browser, centred on you, with every check-in that has a grid square and a prediction from tonight&rsquo;s ionosonde readings (the MUF) of where you can and cannot hear. The map that also learns from the RSTs you enter is in Client mode.</p>
   <p><strong>Before any change is written, Net Buddy makes a numbered backup of your log beside it and checks it byte for byte.</strong> If anything about that backup is not right, nothing is written at all. It also re-checks the log at the last moment and refuses if NetLogger has logged a QSO since you looked &mdash; so it can never overwrite a contact you just made. Backups are numbered (<code>&hellip;.nnbrlbak001</code>, <code>002</code> &hellip;), so an older one is still there if you want it.</p>
   <p><strong>If NetLogger is open, Net Buddy warns you before it writes.</strong> NetLogger keeps its own copy of the log in memory and rewrites your log from it the next time you log or edit anything in it &mdash; which would quietly undo these changes. Close NetLogger before running a tool and reopen it afterwards, or, if you leave it open, restart it before logging anything.</p>
   <ul>
     <li><strong>OMISS Tools &rarr; RL &amp; Band Remarks</strong> puts each OMISS contact&rsquo;s Red Line number and the bands you still needed with that member in front of your remark, like <code>RL: 47, Need 10/12/160 =&gt; QRP 5W</code>. It is keyed on OM#, not callsign, so a member who has changed call still adds up. Everything after the <code>=&gt;</code> is yours and is never touched. Both numbers describe <em>the day of that contact</em>, so an old QSO still reads correctly. Running it again changes nothing unless something has actually changed.</li>
-    <li><strong>NetLogger Tools &rarr; Find &amp; mark duplicates</strong> looks for the same station recorded twice on one band and date, on the same net, within half an hour. Tick the copies you want gone and it puts <strong>!!DUPE</strong> in front of their remarks. <strong>It never deletes anything.</strong> Click the Remarks column heading in NetLogger&rsquo;s contact list and the marked rows gather at the top, where you delete the ones you want.</li>
-    <li><strong>NetLogger Tools &rarr; Clear duplicate marks</strong> takes the marks off again. It finds them by the mark itself, so it still works after you have already deleted some.</li>
+    <li><strong>NetLogger Tools &rarr; Find duplicate contacts</strong> looks for the same contact logged more than once: the same station, date, band, net and mode, within 30 minutes. Each group lists its copies one above the other. <strong>Ticked copies are deleted.</strong> The copy with the most fields filled in starts unticked, and that one is kept. At least one copy of every contact always stays. Press <strong>Delete ticked copies</strong> and confirm. Net Buddy makes a verified backup of your log first. If NetLogger is open it warns you, because NetLogger would put the deleted copies back the next time it saves. The Net Buddy Client has the same tool under <strong>Tools &rarr; Your log &rarr; Find duplicate contacts</strong>.</li>
+    <li><strong>NetLogger Tools &rarr; Clear duplicate marks</strong> takes off any <strong>!!DUPE</strong> marks left in Remarks by older versions of Net Buddy, which marked duplicates instead of deleting them. It finds them by the mark itself.</li>
     <li><strong>QRZ Tools &rarr; Dupe Scanner</strong> compares your QRZ logbook against your NetLogger log and shows contacts QRZ is holding twice. It changes nothing at either end. Each group has a <strong>[copy ids]</strong> link: click it, then paste into the search box to the <em>left</em> of <strong>Filter</strong> at the top of your QRZ logbook list. QRZ then shows just those QSOs side by side, so you can compare them and delete the one you do not want.</li>
   </ul>
 
@@ -611,6 +660,7 @@
     <li><strong>claimed</strong> (a checkbox at the end of every <em>finished</em> certificate) — tick it to mark that certificate as already claimed/awarded; it turns green and reads <strong>CLAIMED</strong>. Untick to move it back to <strong>APPLY</strong> (apply for). Your tick saves instantly. Certificates your omiss.net record already shows as issued come pre-ticked and locked. This is how you tell the dashboard about awards you already hold that your omiss.net record doesn't list yet — for example a higher Membership tier or an endorsement. (The checkbox appears when you open the dashboard with the <strong>Dash</strong> button, the normal way.)</li>
   </ul>
   <p><strong>Details</strong> expands an award in place to show the full rules, per-band progress, and (for yearly awards) a per-year picker.</p>
+  <p><strong>Red Line gets a line for every member.</strong> Red Line is earned one member at a time. Every member you have worked 100 times gets their own line with their own <strong>LOG</strong>. On a single band, such as Red Line 80m, every member you have worked 100 times <em>on that band</em> gets their own line too, with a log of just those contacts. So you can apply for any of them, not only for your most-worked member.</p>
   <p><strong>Tools at the top of the page:</strong></p>
   <ul>
     <li><strong>Dark mode</strong> — switch to white-on-black.</li>
@@ -670,7 +720,7 @@
   </ul>
   <p>The HUD never locks or interferes with NetLogger, and if ACLog is closed it simply does nothing — it will not error.</p>
 
-  <h3 id="reconcile">Reconcile (find the contacts ACLog or QRZ is missing)</h3>
+  <h3 id="reconcile">Reconcile (find the contacts ACLog, QRZ or WRL is missing)</h3>
   <p>Routine sync handles <em>new</em> contacts going forward, but if sync was off for a while, or you started using ACLog or QRZ after you&rsquo;d already logged some nets, they can be missing older contacts. <strong>Reconcile</strong> finds them &mdash; and it replaces the old blind Back-sync for ACLog and QRZ, because it checks what is already there before sending anything.</p>
   <p><strong>How it decides two contacts are the same QSO:</strong> the same call, on the same band, in the same mode, within 30 minutes. USB, LSB and SSB count as one mode, and the band&rsquo;s spelling (<code>20M</code> or <code>20m</code>) doesn&rsquo;t matter. A contact you logged twice by mistake is shown, but never sent twice.</p>
   <h4>ACLog</h4>
@@ -693,7 +743,9 @@
     <li><strong>Update</strong> — appears once there are results. It asks you to confirm, then marks the contacts that are already there as synced and sends only the missing ones.</li>
   </ul>
   <p>Nothing is sent until you click Update. It only ever <em>adds</em> what&rsquo;s missing. (Blank reports already in QRZ are fixed by <strong>QRZ Tools &rarr; Reconcile RSTs</strong>.)</p>
-  <p>In the <strong>Net Buddy Client</strong>, both are in Settings, under each sync section&rsquo;s Test button.</p>
+  <h4>WRL</h4>
+  <p>On the <strong>WRL Sync</strong> settings tab, click <strong>Reconcile…</strong>. It works like the QRZ one: it reads your NetLogger log and your <strong>whole</strong> World Radio League logbook, lists what is missing, and sends only that when you confirm. See <a href="#wrl">Syncing to World Radio League</a>.</p>
+  <p>In the <strong>Net Buddy Client</strong>, they are in Settings, under each sync section&rsquo;s Test button.</p>
 
   <h3>Keeping NetLogger&rsquo;s OMISS club profile current</h3>
   <p>NL Net Buddy downloads the OMISS roster it needs for the award rules. When NetLogger is installed, it also quietly copies that same roster into NetLogger&rsquo;s own OMISS club profile, so you never have to &ldquo;download club profile&rdquo; in NetLogger before a net — just run the HUD and NetLogger&rsquo;s profile stays current. It makes a one-time backup of your existing profile first, and does nothing if NetLogger isn&rsquo;t installed.</p>
@@ -773,6 +825,20 @@
   <p><strong>You need a paid QRZ subscription</strong> &mdash; the tier that turns on the XML / logbook data feature. A free account&rsquo;s key will not work. Your <strong>Logbook API Key</strong> is on QRZ under <strong>My Logbook → Settings → API</strong>.</p>
   <p><strong>Set it up once:</strong> open Settings → <strong>QRZ Sync</strong>, tick <strong>Upload new contacts to my QRZ.com logbook</strong>, paste your <strong>API Key</strong>, and click <strong>Test QRZ key</strong> to confirm it. Your key is stored <strong>encrypted by Windows</strong> (Credential Manager), never in plain text.</p>
   <p>Once it&rsquo;s on, new NetLogger contacts upload on their own. QRZ Sync is an <strong>independent</strong> target with its own record, so it runs on its own or right alongside ACLog / UDP / K1ALF, and it has its own <strong>Reconcile…</strong> (send the older contacts your QRZ logbook is missing &mdash; see <a href="#reconcile">Reconcile</a>), <strong>Mark log synced</strong>, and <strong>Reset record</strong> buttons. If the test says &ldquo;QRZ IS NOT SYNCING: N contacts pending&rdquo;, that is Net Buddy refusing to send a big first batch blind &mdash; press <strong>Reconcile</strong>.</p>
+
+  <h2 id="wrl">Syncing to World Radio League (WRL)</h2>
+  <p>If you keep a logbook on <strong>World Radio League</strong>, Net Buddy can upload your NetLogger contacts to it automatically, with no ADIF file to export by hand. It is the same &ldquo;log once&rdquo; idea as QRZ, aimed at WRL.</p>
+  <p><strong>Get your API key in WRL:</strong></p>
+  <ol>
+    <li>Sign in to World Radio League.</li>
+    <li>Go to <strong>Integrations &rarr; Developer API</strong>.</li>
+    <li>Click <strong>Generate API key</strong> and copy it.</li>
+  </ol>
+  <p><strong>Set it up once in Net Buddy:</strong> open Settings &rarr; <strong>WRL Sync</strong>, tick <strong>Upload new contacts to my World Radio League logbook</strong>, paste the key into <strong>API Key</strong>, click <strong>Test WRL key</strong> to check it, and click <strong>Save</strong>. The key is stored <strong>encrypted</strong>, never in plain text. <strong>Forget key</strong> removes it.</p>
+  <p>Once it is on, new NetLogger contacts upload on their own, one contact at a time. They go to your <strong>default WRL logbook</strong>. A contact WRL already holds is counted as sent, so nothing is stored twice. WRL needs a frequency on every contact, so a contact with none cannot be sent, and Net Buddy reports it instead of making one up.</p>
+  <p>WRL Sync is an <strong>independent</strong> target with its own record. It runs on its own or alongside ACLog, UDP, QRZ and K1ALF. The tab has <strong>Test WRL key</strong>, <strong>Reconcile…</strong>, <strong>Mark log synced</strong> and <strong>Reset record</strong> buttons.</p>
+  <p><strong>For older contacts, use Reconcile.</strong> There is no blind Back-sync for WRL. <strong>Reconcile…</strong> reads your whole WRL logbook, finds the contacts it is missing, and sends only those when you confirm. See <a href="#reconcile">Reconcile</a>. <strong>Mark log synced</strong> marks everything as already there without sending it.</p>
+  <p>The <strong>Net Buddy Client</strong> has the same thing in <strong>File &rarr; Settings&hellip; &rarr; WRL sync</strong>, and the key is shared.</p>
 
   <h2 id="perks">Supporter perks</h2>
   <p>NL Net Buddy is free. If you choose to <strong>support it</strong> (see <a href="#support">Support</a> below), a small thank-you unlocks a few extra touches. Open them any time under the gear menu &rarr; <strong>Supporter Perks</strong>. For a non-supporter that window shows a <strong>locked preview</strong> of everything supporting unlocks; once you&rsquo;re recognized, the <em>same</em> window becomes the <strong>editor</strong> where you switch each perk on and set its text.</p>
