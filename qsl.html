@@ -363,6 +363,10 @@
   var PRIOR_TEXT = [["band", 8], ["freq", 10], ["mode", 8], ["rst", 3], ["net", 40]];  // engine/nbqsl.PRIOR_TEXT
   var NTFY = "https://ntfy.sh/";
   var INBOX_TOPIC = "nbqsl_inbox_v2";              // engine/nbqsl.INBOX_TOPIC
+  // THE REPLY RELAY (2026-12-19): ntfy.sh refuses any post from a web browser ("403 blocked"), so a reply
+  // goes to our AWS relay (tools/nbqsl/relay.py), which posts it to the same two topics as a program.
+  // Deployed by tools/deploy_nbqsl_relay.py; that script prints this address.
+  var RELAY_URL = "https://yrwfe63he2p5ayipiz6oeiedpa0ofkmn.lambda-url.us-east-1.on.aws/";
   var LEDGER = "https://raw.githubusercontent.com/NmX69/nl-net-buddy-releases/nbqsl-data/";  // engine/nbqsl_service.ledger_base
   var WINDOW_H = 72;                               // engine/nbqsl.REPLY_WINDOW_H
   var LAYOUTS = ["classic", "postcard", "night", "map"];
@@ -821,11 +825,18 @@
     });
     // TWO PLACES AT ONCE (operator, 2026-11-23): the sender's own box, for an instant pickup, and the
     // community inbox, which the collector keeps in the public ledger.
-    function post(one) {
-      var body = JSON.stringify(one);
+    // THROUGH THE RELAY FIRST; straight to ntfy only if the relay could not be reached (it answers
+    // [box ok, inbox ok], the same pair the direct posts give).
+    function direct(body) {
       return Promise.all([NTFY + boxTopic(L.from), NTFY + INBOX_TOPIC].map(function (u) {
         return fetch(u, { method: "POST", body: body }).then(function (r) { return r.ok; }, function () { return false; });
       }));
+    }
+    function post(one) {
+      var body = JSON.stringify(one);
+      return fetch(RELAY_URL, { method: "POST", body: body })
+        .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
+        .then(function (j) { return (j && j.ok && (j.ok[0] || j.ok[1])) ? j.ok : direct(body); });
     }
     post(entry).then(function (ok) {
       if (!ok[0] && !ok[1]) { $("send").disabled = false; say("That did not send. Check your internet and try again.", "bad"); return; }
