@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <h1>Net Buddy Client — Guide</h1>
-  <p class="subtitle">Version 3.6.60 · by N6WWW · what the client does, starting from what you know in NetLogger</p>
+  <p class="subtitle">Version 3.6.61 · by N6WWW · what the client does, starting from what you know in NetLogger</p>
 
   <div class="note" id="thanks"><strong>Thank you, NetLogger.</strong> Net Buddy is only possible because of AC0ZG and the team at <a href="https://www.netlogger.org/">NetLogger.org</a>, and the free service they give the amateur radio community. Please visit them and support their work.</div>
 
@@ -314,6 +314,27 @@
         <li><strong>Show one band:</strong> above the list, the band drop-down (<strong>All bands</strong> and each band
             that has a net on right now) narrows the list to nets on that band. The line above the list then says
             &ldquo;(filtered)&rdquo;. It appears only when the live nets are on more than one band.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="feat" id="shared-updates">
+    <summary>
+      <span><span class="lbl">In NetLogger: </span>No.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>Net Buddy stations on a net take turns reading it and tell each other what changed. The timer shows how many, and when the next read comes.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ol>
+        <li>Join a net. There is nothing to set up.</li>
+        <li>Look at the top right: <strong>Refresh (5/8): 3s</strong> means 5 stations are taking turns, and the next read comes in 3 seconds. Up to 8 take turns; the others listen.</li>
+        <li>Click it to open the <strong>Mesh</strong> panel: who is taking turns, when each was last heard, and what has happened.</li>
+      </ol>
+      <ul>
+        <li>The first number is <strong>green</strong> when you are one of the stations reading.</li>
+        <li><strong>Yellow and below zero</strong>, like -3s, means a read is late. It goes back to normal when the next one arrives.</li>
+        <li>This is the first stage: the stations share and compare, and your list still comes from your own reads.</li>
+        <li>If the mesh cannot be reached, Net Buddy reads the net by itself, as it always has.</li>
       </ul>
     </div>
   </details>
@@ -1737,7 +1758,7 @@
     <div class="howto">
       <p class="howto-head">In Net Buddy Client (NBC):</p>
       <ol>
-        <li>Choose <strong>View &rarr; Timer</strong>. The timer appears left of the &ldquo;refresh in&rdquo; countdown. Choose it again to hide it.</li>
+        <li>Choose <strong>View &rarr; Timer</strong>. The timer appears left of the &ldquo;Refresh&rdquo; countdown. Choose it again to hide it.</li>
         <li><strong>Click</strong> it to start or stop. <kbd>Alt+Y</kbd> does the same from the keyboard.</li>
         <li><strong>Double-click</strong> it to reset.</li>
         <li><strong>Right-click</strong> it for <strong>Count down</strong> or <strong>Count up</strong>, <strong>Set the time</strong> (counting down only), and <strong>Start on every TURN</strong>.</li>
