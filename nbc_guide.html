@@ -183,7 +183,7 @@
 <div class="wrap">
 
   <h1>Net Buddy Client — Guide</h1>
-  <p class="subtitle">Version 3.6.63 · by N6WWW · what the client does, starting from what you know in NetLogger</p>
+  <p class="subtitle">Version 3.6.64 · by N6WWW · what the client does, starting from what you know in NetLogger</p>
 
   <div class="note" id="thanks"><strong>Thank you, NetLogger.</strong> Net Buddy is only possible because of AC0ZG and the team at <a href="https://www.netlogger.org/">NetLogger.org</a>, and the free service they give the amateur radio community. Please visit them and support their work.</div>
 
@@ -666,6 +666,28 @@
     </div>
   </details>
 
+  <details class="feat" id="list-columns">
+    <summary>
+      <span><span class="fname">Adding columns to the list</span> <span class="badge everyday">Everyday</span></span>
+      <span><span class="lbl">In NetLogger: </span>Every column shows. Drag the edge of a heading to change its width.</span>
+      <span><span class="lbl">In Net Buddy Client: </span>Pick the ones you want: city, county, grid, awards, QSL info, distance, and your contacts with each station.</span>
+    </summary>
+    <div class="howto">
+      <p class="howto-head">In Net Buddy Client (NBC):</p>
+      <ol>
+        <li>Open File &rarr; Settings&hellip; &rarr; Client Config &rarr; <strong>Check-in list columns</strong>.</li>
+        <li>Tick the columns you want, then <strong>Save</strong>. They stand between Name and Remarks.</li>
+      </ol>
+      <ul>
+        <li>Drag the line beside a heading to make that column wider or narrower. Double-click it to fit it again.</li>
+        <li>Hover over anything cut short to read all of it.</li>
+        <li>If there isn&rsquo;t room, the last columns are left off. They come back in a wider window or with smaller text.</li>
+        <li><strong># Club</strong> is how many contacts you have with them on this club&rsquo;s nets. <strong># 40m</strong> and <strong>Last 40m</strong> count only the net&rsquo;s band.</li>
+        <li>Don&rsquo;t want the headings? Turn off <strong>Show column headings</strong>, just above in <strong>Check-in list</strong>.</li>
+      </ul>
+    </div>
+  </details>
+
   <details class="feat" id="marks">
     <summary>
       <span><span class="fname">Marking stations for yourself</span> <span class="badge everyday">Everyday</span></span>
@@ -748,7 +770,7 @@
     <div class="howto">
       <p class="howto-head">In Net Buddy Client (NBC):</p>
       <ul>
-        <li>Choose Line #, Callsign, State, Name, Remarks, Member ID, Status, Distance, # Contacts (all), # Contacts on the net&rsquo;s band, or Last contact on that band. The three contact sorts count your own log on this club&rsquo;s nets.</li>
+        <li>Choose Line #, Callsign, State, Name, Remarks, Member ID, Status, Distance, # Contacts (club), # Contacts on the net&rsquo;s band, or Last contact on that band. The three contact sorts count your own log on this club&rsquo;s nets.</li>
         <li><strong>Distance</strong> puts the farthest station first, measured from your grid. A miles column shows between Name and Remarks; hover a number for km and the beam heading (for example 287&deg; WNW). Stations with no grid go last.</li>
         <li><strong>Status</strong> groups the list the way it is colored: checked out, unavailable,
             not responding, roles, worked, then everyone still to work.</li>
@@ -990,14 +1012,17 @@
         <li>The <strong>Log QSO</strong> window opens, already filled in. Check the details and add the reports.</li>
         <li>Press <kbd>Enter</kbd>, or click <strong>Log QSO</strong>, to save it.</li>
       </ol>
+      <p>Forgot a report? It asks before logging without one. <kbd>Enter</kbd> goes back; <kbd>Tab</kbd>, then <kbd>Enter</kbd>, logs it anyway.</p>
+      <p>Already logged them on this net? <kbd>Enter</kbd> opens that contact so you can fix it, instead of logging a second one.</p>
+      <p>Drag the window by its title and it opens there next time. Double-click the title to put it back in the middle.</p>
     </div>
   </details>
 
   <details class="feat" id="rst-note">
     <summary>
-      <span><span class="fname">Noting a signal report before you log</span> <span class="badge deep">Deep cut</span></span>
+      <span><span class="fname">Signal reports from the list, and logging in one step</span> <span class="badge deep">Deep cut</span></span>
       <span><span class="lbl">In NetLogger: </span>Type it in the RST Sent column on the station&rsquo;s row.</span>
-      <span><span class="lbl">In Net Buddy Client: </span><kbd>R</kbd> notes the report you are giving a station, without logging. It is filled in for you when you log.</span>
+      <span><span class="lbl">In Net Buddy Client: </span><kbd>R</kbd> notes the report you are giving a station, without logging. Type both reports, like <kbd>59/57</kbd>, and it logs the contact right there.</span>
     </summary>
     <div class="howto">
       <p class="howto-head">In Net Buddy Client (NBC):</p>
@@ -1005,7 +1030,12 @@
         <li>Select the row and press <kbd>R</kbd>.</li>
         <li>Type the report and press <kbd>Enter</kbd>. <kbd>Escape</kbd> throws it away.</li>
       </ol>
-      <p>It stays with that line for the rest of the net. Nothing is sent to the net.</p>
+      <p>It stays with that line for the rest of the net, and is filled in for you when you log. Nothing is sent to the net.</p>
+      <p><strong>To log the contact right there</strong>, type both reports with a slash, sent first: <kbd>59/57</kbd>, then <kbd>Enter</kbd>. Three digits work too, like <kbd>599/579</kbd>.</p>
+      <ul>
+        <li>Reports run from 21 to 59. If one isn&rsquo;t valid, nothing is logged and it&rsquo;s highlighted so you can type it again.</li>
+        <li>Already logged them on this net? It corrects the reports on that contact.</li>
+      </ul>
     </div>
   </details>
 
@@ -1038,6 +1068,7 @@
       <ul>
         <li>Open it with <strong>&#9656; contact log</strong> at the bottom left, <strong>View &rarr; Contact log</strong>, or <kbd>L</kbd> in the list.</li>
         <li>Drag its top edge to make it taller. It remembers whether you left it open.</li>
+        <li>Each column fits what is in it. <strong>To make one wider or narrower,</strong> drag the line at the right of its heading; your width is remembered. Double-click the line to fit it again.</li>
         <li><strong>all nets</strong> and <strong>only</strong> (this call) narrow what it shows. <strong>sort</strong> orders it.</li>
         <li><strong>find</strong> searches your <em>whole</em> log, not just the rows on screen. Type any part of a call, name, state or remark &mdash; or narrow it to one column:
           <ul>
