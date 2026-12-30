@@ -1,70 +1,70 @@
 {
   "format": 1,
-  "version": "3.6.67",
+  "version": "3.6.68",
   "abi": "9cab3fd71defc0650505f041f16aa6ab27cc4a955367e5baa825690b2ea58f8c",
   "patches": [
     {
+      "from": "3.6.67",
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.67-to-3.6.68.nbp",
+      "sha256": "41ffa676cbab6ff6f40bab2b974f717220caa3154679e7ac05023f676e14b4d8",
+      "size": 723368,
+      "sig": "7P8bGN3my0hLw8SRRlBaZhIQ7tel+Mf4z1Wfe+IzV1JPpnUL0FdpRUc46BlR3VLFjcOJz/UaqwJav/CbcUVeAA=="
+    },
+    {
       "from": "3.6.66",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.66-to-3.6.67.nbp",
-      "sha256": "1ca645fe16a06be1702a98a1b37eed2fe8f5b59ea94d884830795439fb9d7fa7",
-      "size": 613899,
-      "sig": "n5Eb+O+oImGhaR7nY6SagQVm9brc1L1nb6LL774y8VuY8lPWvI3Ibv2Nry6yFots9anoq6weva1n1gGAb79JCw=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.66-to-3.6.68.nbp",
+      "sha256": "5124f46b4334ad27b3493fd54002f493ba7a5f06af2fd88bf970a75dc7615af0",
+      "size": 794161,
+      "sig": "M0UhLVQ6mz5sL4IwPitdwYsrPS7U0yi+kbAyM8Z8dl35IXc1erMcEJq7GmzVgbWi7h2D+ZrIBVneOlRGHErfAw=="
     },
     {
       "from": "3.6.65",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.65-to-3.6.67.nbp",
-      "sha256": "8ed8f7c8d75f7437d911dabdb7faa1ba53807bbbec832ca7852c57d3667834e0",
-      "size": 995058,
-      "sig": "YUSkwj2rMM9NbFOE7B5Lr/CVkBGpZxnQVOxQAbEzERRLgJFgorCXxHWLxWi37/RERC2DnhkFus/8jhP+wCJoDQ=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.65-to-3.6.68.nbp",
+      "sha256": "ed1c7fd42210eba8fc9d8a6656449365de24ca8ded593b76d5bb1c474adfc8ea",
+      "size": 1090561,
+      "sig": "ZMJsAnqJi+Seb5VaTNc1CAcDPdfj1ikINlPzyo5MedZGOCQMF/3kn4JVpkHZiVJvnH0/P1YXRCcP3JXiw0MRDg=="
     },
     {
       "from": "3.6.64",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.64-to-3.6.67.nbp",
-      "sha256": "ae6e8fb3e192a19c08f2a2f3f1f95245022c366287788c26edc5537a5f30fa97",
-      "size": 1024476,
-      "sig": "3YqHq74N1sHUbssZ8cORE2/GafVxASQVaPvQ3IkEhRNkhuOyet9v2plYrP0EypeODl6oUXmtNYjb3XqFdrdkBw=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.64-to-3.6.68.nbp",
+      "sha256": "31b679cb5dd45337e5e67d694dcbd2e1e8a4c73ae4435ce1a80f2742bbc6ed62",
+      "size": 1101913,
+      "sig": "S3JYP5ag1tQeHCNiSdKlBxDVpiSV+moRJOjhDOEkard/m/4+SO0LrheqmEALh/LCEstG/+4gsvh94VoOolglBQ=="
     },
     {
       "from": "3.6.63",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.63-to-3.6.67.nbp",
-      "sha256": "ea7c2eb4c2a45d80f6c4d73cc54ebcade8efc6c29c7ec47f79e5966f57ed3ef4",
-      "size": 1274520,
-      "sig": "Ui+Z7+QQ2kHWdQ+aMwPr4TBtfKIEykhIc+FTKcak8wE6SpVm4VTI+az9Ue/fQPs/jrsF9svpZp8CbutXFFiyAw=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.63-to-3.6.68.nbp",
+      "sha256": "13cd8d37581767dac0db7ccecc614dd09d06713d7a4a784510d54648d8646b63",
+      "size": 1343145,
+      "sig": "0GRFekIKhJ+q3njpjcH1go4+1rGXUBTlXFEwyzV9UVcWNlNHySOsnqHyn4PFR4eam893bYMPfA/2eYlkUrRhDg=="
     },
     {
       "from": "3.6.62",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.62-to-3.6.67.nbp",
-      "sha256": "2418dc550d63d552902eabc3a945508f744eb9367efccfa0eaa0e63ab21ed9ef",
-      "size": 1304905,
-      "sig": "dE12MiU256WkBWH2bLB50VuG0Oyd1KUB/Cgs0al+LUGNvdw9QF5aq3fcoPO0wSEtH4WDSQF9JEzGAZDYi+BjAQ=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.62-to-3.6.68.nbp",
+      "sha256": "2855ae515802dc27e585cc5098f8934cff03e10dfa250a09265c61f896bd72ff",
+      "size": 1378235,
+      "sig": "fDhtUjCYeUxvA7WBF3pFpcjoW6n+oYjgAhEdNJtPDmVV1BmOo8/9p+w+5j/ioJNU5ogtdReV/DnKsdaMsZThAA=="
     },
     {
       "from": "3.6.61",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.61-to-3.6.67.nbp",
-      "sha256": "40564f58087247d856a3c4abd2a63bdd68952acadf49fa84dccd9f58fdbfbedd",
-      "size": 1308663,
-      "sig": "kEMK/u0N67Zt063i8w8TOtN3QvGDuV2Q8n2AnGcuJ/2LhaO/+cYVn+xkhVhQNJbbahTMiEj6sEIxU4cAybkhBw=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.61-to-3.6.68.nbp",
+      "sha256": "902cba6f5bde2b049cc9aa4bddf0ac321553196e92d8af676c7ba6bcf197b6d5",
+      "size": 1376410,
+      "sig": "y0bIN8iyAl7eCG+Snk3KSa2bVmNZtOu+M25gCvOymkuG3QpqGNlHinPhjBQiLobI76nLvalI3FXlLUmTHNvgBQ=="
     },
     {
       "from": "3.6.60",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.60-to-3.6.67.nbp",
-      "sha256": "dd5c4f787b4bb6593651856c2063e0e0b030b958ee390686bbb3c9f5d855ea00",
-      "size": 1427017,
-      "sig": "MPTE3nUfZZxg6SevVcUE9hnyOZIHxF0SzcEBXqB3ELJHMiApzWR5flWxib8kILCWqRsnmUlotGx1e8N1d7R2Cw=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.60-to-3.6.68.nbp",
+      "sha256": "e0fdd94e2ef2b5f05f98abe48a46534bfc3b92613d65d74bd484668c09c8d6bd",
+      "size": 1501270,
+      "sig": "2HcPKdjGVEW0goRjkFtmFlMUps4wU/L+9e2bb8VlGjwfzcTygVWgne6cHZt9mQda721AF1b2LMOmFQCLK1a3DA=="
     },
     {
       "from": "3.6.58",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.58-to-3.6.67.nbp",
-      "sha256": "c8efc6687133c212696d986aefbf2f9404bbeb8e7b4774cf906d60bcc63508a4",
-      "size": 1696189,
-      "sig": "xN2LZVLIxjSjHYz49aKs9VcSchM3gdnLz5BQdOxHZK+UyrNq2b2qLe53IBiyM4XP3zSQwC/VGhzUxcKc4YxJDA=="
-    },
-    {
-      "from": "3.6.57",
-      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.67/3.6.57-to-3.6.67.nbp",
-      "sha256": "5f4ecf90591cce3aebf227d11328fea1d37882045a0b4b3add7058b48eaa1ddb",
-      "size": 2194195,
-      "sig": "KbUprbxR3eL3snUdGwagddwtFsrv5OIn8W6DW6TerD5fniDn7ulGHbLmPJdfcQxijHIagGqFI89dzl6fCfutCA=="
+      "url": "https://github.com/NmX69/nl-net-buddy-releases/releases/download/v3.6.68/3.6.58-to-3.6.68.nbp",
+      "sha256": "f5dda6d12d4d87df36a2a51a194199cb2796bb564ddb6235464794243ddb381b",
+      "size": 1767961,
+      "sig": "dO+8Held3e2RaeFKFInNjbzFxPHOjI7QpDlqGNLb89NKYaKfjNcsAcC7f49bd3oqi1dD6bAC/sVF6RioyY58BQ=="
     }
   ]
 }
