@@ -839,7 +839,7 @@
         .then(function (j) { return (j && j.ok && (j.ok[0] || j.ok[1])) ? j.ok : direct(body); });
     }
     post(entry).then(function (ok) {
-      if (!ok[0] && !ok[1]) { $("send").disabled = false; say("That did not send. Check your internet and try again.", "bad"); return; }
+      if (!ok[0] && !ok[1]) { $("send").disabled = false; say("That did not go through. Please try again in a minute.", "bad"); return; }
       // One after another, so ntfy never sees a burst.
       var chain = Promise.resolve(0);
       extra.forEach(function (x) {
